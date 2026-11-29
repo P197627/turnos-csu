@@ -863,7 +863,12 @@ body.gx-light button.tcb,body.gx-light button.tcb *{color:#fff!important}
 .av-c{display:block;width:100%;text-align:left;margin-bottom:4px;padding:4px 6px;border-radius:7px;border:1px solid transparent;font-family:inherit;cursor:pointer;line-height:1.25}
 .av-c span{display:block;font-size:10.5px;font-weight:600}.av-c i{display:block;font-style:normal;font-size:10px;font-weight:800;margin-top:1px}
 .av-am{background:#fef3c7;color:#92400e;border-color:#fcd34d}.av-pm{background:#fce7f3;color:#9d174d;border-color:#f9a8d4}.av-dia{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
-.av-c.sel{outline:2px solid #0f2540}
+.av-c.sel{outline:2px solid #0f2540}.av-c{cursor:grab;position:relative}.av-c:active{cursor:grabbing}.av-ct{cursor:pointer}
+.av-q{display:none;gap:3px;margin-top:4px}.av-c:hover .av-q,.av-c.sel .av-q{display:flex}
+.av-q button{flex:1;border:1px solid rgba(15,37,64,.25);background:rgba(255,255,255,.8);color:#0f2540;border-radius:6px;padding:2px 0;font-size:10px;font-weight:700;font-family:inherit;cursor:pointer}.av-q button.on{background:#0f2540;color:#fff}
+.av-dz.over{background:#dbeafe;outline:2px dashed #2563eb;outline-offset:-2px}
+@media(hover:none){.av-q{display:flex}}
+
 .av-sh{margin-top:12px;background:#fff;border:1px solid #cbd9e6;border-radius:12px;padding:12px}.av-sh-h b{display:block;font-size:14px}.av-sh-h small{color:#64748b;font-size:11px}
 .av-l{font-size:10px;font-weight:800;color:#64748b;margin:10px 0 5px}.av-p{border:none;background:#e6eef5;color:#334155;border-radius:20px;padding:6px 11px;font-size:12px;margin:0 4px 5px 0;font-family:inherit;cursor:pointer}.av-p.on{background:#2563eb;color:#fff;font-weight:700}
 .av-go{width:100%;margin-top:10px;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,#2563eb,#60a5fa);color:#fff;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}.av-del{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #fca5a5;background:#fee2e2;color:#b91c1c;font-weight:700;font-family:inherit;cursor:pointer}.av-x{width:100%;margin-top:6px;padding:8px;border:none;background:none;color:#64748b;font-family:inherit;cursor:pointer}
@@ -25808,7 +25813,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.22 · 29-nov 19:05';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.23 · 29-nov 19:25';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
@@ -27681,7 +27686,7 @@ function pintar(){
   var ps=personas().filter(function(n){var i=(typeof esInterno==='function')&&esInterno(n);return AV.grupo==='todos'||(AV.grupo==='internos'?i:!i);});
   var cuenta={};vis.forEach(function(k){var n=AV.data[k].nombre;cuenta[n]=(cuenta[n]||0)+1;});
   var f=function(a,b,t){return '<button class="av-f'+(a===b?' on':'')+'" onclick="'+t+'">';};
-  var h='<div class="pp-h"><div><b>👥 Vista de asignaciones</b><small>Solo asignaciones que se miden. Toca una para moverla, cambiar jornada o día, o eliminarla.</small></div><button class="pp-x" onclick="document.getElementById(\'avOv\').remove()">✕</button></div>';
+  var h='<div class="pp-h"><div><b>👥 Vista de asignaciones</b><small>Solo asignaciones que se miden. Arrástrala a otra persona o día; con el cursor encima cambias la jornada (AM · PM · Día); toca para más opciones o eliminar.</small></div><button class="pp-x" onclick="document.getElementById(\'avOv\').remove()">✕</button></div>';
   var ids2=semIds(),pos=ids2.indexOf(AV.sem);
   h+='<div class="av-top"><button class="av-f" onclick="avSem(-1)"'+(pos<=0?' disabled':'')+'>◀</button><span class="av-sem">Semana '+esc(semLabel(AV.sem))+(AV.sem===W?' · actual':'')+'</span><button class="av-f" onclick="avSem(1)"'+(pos>=ids2.length-1?' disabled':'')+'>▶</button></div>';
   h+='<div class="av-top">'+f(AV.grupo,'todos','avGrupo(\'todos\')')+'Todos</button>'+f(AV.grupo,'clinicos','avGrupo(\'clinicos\')')+'Clínicos</button>'+f(AV.grupo,'internos','avGrupo(\'internos\')')+'Internos</button><span class="av-sp"></span>'+
@@ -27691,7 +27696,7 @@ function pintar(){
     h+='<tr><td class="av-n"><b>'+esc(n)+'</b><small>'+(cuenta[n]||0)+' asig.</small></td>';
     DIAS.forEach(function(d){
       var cs=vis.filter(function(k){var t=AV.data[k];return t.nombre===n&&t.dia===d&&(AV.jor==='todas'||jk(t)===AV.jor);});
-      h+='<td>'+cs.map(function(k){var t=AV.data[k],j=jk(t);return '<button class="av-c av-'+j+(AV.sel===k?' sel':'')+'" onclick="avSel(\''+k+'\')"><span>'+etiqueta(t)+'</span><i>'+JOR[j]+'</i></button>';}).join('')+'</td>';
+      h+='<td class="av-dz" ondragover="avOver(event)" ondragleave="avLeave(event)" ondrop="avDrop(event,'+JSON.stringify(n).replace(/"/g,'&quot;')+',\''+d+'\')">'+cs.map(function(k){var t=AV.data[k],j=jk(t);return '<div class="av-c av-'+j+(AV.sel===k?' sel':'')+'" draggable="true" ondragstart="avDrag(event,\''+k+'\')" ondragend="avDragEnd()"><div class="av-ct" onclick="avSel(\''+k+'\')"><span>'+etiqueta(t)+'</span><i>'+JOR[j]+'</i></div><div class="av-q">'+['am','pm','dia'].map(function(q){return '<button class="'+(q===j?'on':'')+'" title="Cambiar a '+JOR[q]+'" onclick="avJorRapida(\''+k+'\',\''+q+'\')">'+(q==='am'?'AM':q==='pm'?'PM':'Día')+'</button>';}).join('')+'</div></div>';}).join('')+'</td>';
     });
     h+='</tr>';
   });
@@ -27704,22 +27709,22 @@ function pintar(){
       '<div class="av-l">MOVER A OTRA PERSONA</div><div>'+personas().map(function(n){return pill(E.nombre===n,'avEd(\'nombre\','+JSON.stringify(n).replace(/"/g,'&quot;')+')',esc(n));}).join('')+'</div>'+
       '<div class="av-l">JORNADA</div><div>'+['am','pm','dia'].map(function(j){return pill(E.jornada===j,'avEd(\'jornada\',\''+j+'\')',JOR[j]);}).join('')+'</div>'+
       '<div class="av-l">DÍA</div><div>'+DIAS.map(function(d){return pill(E.dia===d,'avEd(\'dia\',\''+d+'\')',d.slice(0,3));}).join('')+'</div>'+
-      '<button class="av-go" onclick="avGuardar()">Guardar cambio</button><button class="av-del" onclick="avEliminar()">🗑 Eliminar asignación</button><button class="av-x" onclick="avCerrarEd()">Cancelar</button>'+
+      '<button class="tcb av-go" onclick="avGuardar()">Guardar cambio</button><button class="av-del" onclick="avEliminar()">🗑 Eliminar asignación</button><button class="av-x" onclick="avCerrarEd()">Cancelar</button>'+
       '<p class="ta-vacio">Lo ya registrado (temperaturas, rondas) no se modifica. Solo afecta a esta semana.</p></div>';
   }
   ov.innerHTML='<div class="pp-box av-box">'+h+'</div>';
 }
 function solapa(a,b){return a==='dia'||b==='dia'||a===b;}
-window.avGuardar=function(){
-  var k=AV.sel,t=AV.data[k],E=AV.edit;if(!t||!E)return;
-  if(E.nombre===t.nombre&&E.dia===t.dia&&E.jornada===jk(t)){avCerrarEd();return;}
+function aplicar(k,E,fin){
+  var t=AV.data[k];if(!t)return;
+  if(E.nombre===t.nombre&&E.dia===t.dia&&E.jornada===jk(t)){if(fin)fin();return;}
   var msgs=[];
   var comp=window.TIPOS_COMPARTIDOS_JORNADA||{};
   if(!comp[t.tipo]){
     var c=Object.keys(AV.data).filter(function(o){var x=AV.data[o];return o!==k&&x&&x.tipo===t.tipo&&x.dia===E.dia&&x.nombre!==E.nombre&&(x.sector||'')===(t.sector||'')&&solapa(jk(x),E.jornada);})[0];
     if(c){alert('⛔ "'+cfgTipo(t.tipo).l+'" ya está asignada ese día/jornada a '+AV.data[c].nombre+'. Elige otro día o jornada, o quítasela primero.');return;}
   }
-  var dup=Object.keys(AV.data).some(function(o){var x=AV.data[o];return o!==k&&x&&x.tipo===t.tipo&&x.dia===E.dia&&x.nombre===E.nombre&&(x.sector||'')===(t.sector||'')&&x.jornada===E.jornada;});
+  var dup=Object.keys(AV.data).some(function(o){var x=AV.data[o];return o!==k&&x&&x.tipo===t.tipo&&x.dia===E.dia&&x.nombre===E.nombre&&(x.sector||'')===(t.sector||'')&&jk(x)===E.jornada;});
   if(dup){alert('⛔ '+E.nombre+' ya tiene esa misma asignación ese día y jornada.');return;}
   var fe=fechaDia(E.dia);
   try{if(fe&&typeof ausVentanasMin==='function'&&ausVentanasMin(E.nombre,fe).length)msgs.push('• '+E.nombre+' tiene una ausencia o permiso registrado el '+E.dia+'.');}catch(e){}
@@ -27727,6 +27732,19 @@ window.avGuardar=function(){
   if(msgs.length&&!confirm('Revisa antes de guardar:\n'+msgs.join('\n')+'\n\n¿Guardar igual?'))return;
   var upd={nombre:E.nombre,dia:E.dia,jornada:E.jornada};
   ref(k).update(upd).then(function(){Object.assign(AV.data[k],upd);AV.sel=null;AV.edit=null;pintar();}).catch(function(e){alert('No se pudo guardar: '+(e&&e.message||e));});
+}
+window.avGuardar=function(){var k=AV.sel,E=AV.edit;if(!k||!E||!AV.data[k])return;aplicar(k,E,avCerrarEd);};
+window.avJorRapida=function(k,j){var t=AV.data[k];if(!t)return;aplicar(k,{nombre:t.nombre,dia:t.dia,jornada:j});};
+var _drag=null;
+window.avDrag=function(e,k){_drag=k;try{e.dataTransfer.setData('text/plain',k);e.dataTransfer.effectAllowed='move';}catch(x){}};
+window.avDragEnd=function(){_drag=null;document.querySelectorAll('.av-dz.over').forEach(function(z){z.classList.remove('over');});};
+window.avOver=function(e){if(!_drag)return;e.preventDefault();e.currentTarget.classList.add('over');};
+window.avLeave=function(e){e.currentTarget.classList.remove('over');};
+window.avDrop=function(e,nombre,dia){
+  e.preventDefault();e.currentTarget.classList.remove('over');
+  var k=_drag||(e.dataTransfer&&e.dataTransfer.getData('text/plain'));_drag=null;
+  var t=AV.data[k];if(!t)return;
+  aplicar(k,{nombre:nombre,dia:dia,jornada:jk(t)});
 };
 window.avEliminar=function(){
   var k=AV.sel,t=AV.data[k];if(!t)return;
