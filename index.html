@@ -25820,7 +25820,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.26 · 29-nov 20:20';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.27 · 29-nov 20:40';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
@@ -27723,7 +27723,7 @@ function avFin(){var ov=document.getElementById('avOv');if(ov)ov.remove();AV.gap
 window.avGapAsignar=function(i){
   var hs=huecos(),sl=hs[i];if(!sl)return;
   AV.gaps=null;AV.sel=null;AV.edit=null;
-  AV.add={nombre:'',dia:sl.dia,tipo:sl.tipo,jornada:sl.jornada,sector:sl.sector};pintar();
+  AV.add={nombre:'',dia:sl.dia,dias:[sl.dia],tipo:sl.tipo,jornada:sl.jornada,sector:sl.sector};pintar();
   var s=document.querySelector('#avOv .av-sh');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});
 };
 window.avGapCerrar=function(){avFin();};
@@ -27781,13 +27781,13 @@ function pintar(){
     var A=AV.add,Mt=Object.keys(M).filter(function(x){return typeof tipoActivo!=='function'||tipoActivo(x);}).sort(function(a,b){return cfgTipo(a).l.localeCompare(cfgTipo(b).l);});
     var pl=function(on,fn,tx){return '<button class="av-p'+(on?' on':'')+'" onclick="'+fn+'">'+tx+'</button>';};
     var rr=window.rolesTecnicos&&rolesTecnicos[A.tipo],esR=!!(rr&&rr.tipoRegistro==='ronda');
-    h+='<div class="av-sh"><div class="av-sh-h"><b>➕ Nueva asignación</b><small>'+esc(A.nombre||'Sin persona')+' · '+esc(A.dia)+'</small></div>'+
+    h+='<div class="av-sh"><div class="av-sh-h"><b>➕ Nueva asignación</b><small>'+esc(A.nombre||'Sin persona')+(A.dias&&A.dias.length?' · '+esc(A.dias.map(function(d){return d.slice(0,3);}).join(', ')):'')+'</small></div>'+
       '<div class="av-l">PERSONA</div><select class="av-sel" onchange="avAdd(\'nombre\',this.value)"><option value="">Elige persona…</option>'+personas().map(function(n){return '<option value="'+esc(n)+'"'+(A.nombre===n?' selected':'')+'>'+esc(n)+'</option>';}).join('')+'</select><div class="av-l">QUÉ ASIGNAR</div><select class="av-sel" onchange="avAdd(\'tipo\',this.value)"><option value="">Elige tarea o rol…</option>'+Mt.map(function(x){return '<option value="'+x+'"'+(A.tipo===x?' selected':'')+'>'+esc(cfgTipo(x).e+' '+cfgTipo(x).l)+'</option>';}).join('')+'</select>'+
       (A.tipo==='pedido'?'<div class="av-l">SERVICIO DEL PEDIDO (obligatorio)</div><input class="av-in" list="dlServicios" value="'+esc(A.sector||'')+'" placeholder="Ej: Esterilización" oninput="AV_ADD_SECTOR(this.value)">':'')+
       (esR?'<div class="av-l">UNIDAD DE LA RONDA (obligatorio)</div><select class="av-sel" onchange="avAdd(\'sector\',this.value)"><option value="">Elige unidad…</option>'+rondaUnidades().map(function(b){return '<option value="'+rondaCorto(b)+'"'+(A.sector===rondaCorto(b)?' selected':'')+'>'+esc(rondaCorto(b))+'</option>';}).join('')+'</select>':'')+
       '<div class="av-l">JORNADA</div><div>'+['am','pm','dia'].map(function(j){return pl(A.jornada===j,'avAdd(\'jornada\',\''+j+'\')',JOR[j]);}).join('')+'</div>'+
-      '<div class="av-l">DÍA</div><div>'+DIAS.map(function(d){return pl(A.dia===d,'avAdd(\'dia\',\''+d+'\')',d.slice(0,3));}).join('')+'</div>'+
-      '<button class="av-go" onclick="avAgregar()">Agregar asignación</button><button class="av-x" onclick="avCerrarEd()">Cancelar</button></div>';
+      '<div class="av-l">DÍAS (puedes elegir varios)</div><div>'+DIAS.map(function(d){return pl((A.dias||[]).indexOf(d)>=0,'avAdd(\'dia\',\''+d+'\')',d.slice(0,3));}).join('')+'</div><div style="margin-top:2px"><button class="av-f" onclick="avDiasSet(\'lv\')">Lun–Vie</button> <button class="av-f" onclick="avDiasSet(\'ls\')">Lun–Sáb</button> <button class="av-f" onclick="avDiasSet(\'ninguno\')">Limpiar</button></div>'+
+      '<button class="av-go" onclick="avAgregar()">Agregar'+((A.dias||[]).length>1?' en '+A.dias.length+' días':' asignación')+'</button><button class="av-x" onclick="avCerrarEd()">Cancelar</button></div>';
   }
   if(!AV.add&&AV.sel&&AV.edit&&AV.data[AV.sel]){
     var t=AV.data[AV.sel],E=AV.edit,pill=function(on,fn,tx){return '<button class="av-p'+(on?' on':'')+'" onclick="'+fn+'">'+tx+'</button>';};
@@ -27845,31 +27845,46 @@ window.avEliminar=function(kk){
   if(!confirm('¿Eliminar "'+cfgTipo(t.tipo).l+'" de '+t.nombre+' ('+t.dia+', '+JOR[jk(t)]+')?'))return;
   escribir('del',k,null,function(){AV.sel=null;AV.edit=null;pintar();});
 };
-window.avNuevo=function(n,d){AV.sel=null;AV.edit=null;AV.add={nombre:n,dia:d,tipo:'',jornada:'dia',sector:''};pintar();var s=document.querySelector('#avOv .av-sh');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});};
-window.avAdd=function(c,v){if(!AV.add)return;AV.add[c]=v;if(c==='tipo')AV.add.sector='';pintar();};
+window.avNuevo=function(n,d){AV.sel=null;AV.edit=null;AV.add={nombre:n,dia:d,dias:[d],tipo:'',jornada:'dia',sector:''};pintar();var s=document.querySelector('#avOv .av-sh');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});};
+window.avAdd=function(c,v){if(!AV.add)return;
+  if(c==='dia'){var a=AV.add.dias||[],i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);a.sort(function(x,y){return DIAS.indexOf(x)-DIAS.indexOf(y);});AV.add.dias=a;AV.add.dia=a[0]||'';pintar();return;}
+  AV.add[c]=v;if(c==='tipo')AV.add.sector='';pintar();};
+window.avDiasSet=function(k){if(!AV.add)return;AV.add.dias=k==='lv'?DIAS.slice(0,5):k==='ls'?DIAS.slice():[];AV.add.dia=AV.add.dias[0]||'';pintar();};
 window.AV_ADD_SECTOR=function(v){if(AV.add)AV.add.sector=v;};
 window.avAgregar=function(){
   var A=AV.add;if(!A)return;
   if(!A.nombre){alert('Elige a quién se la asignas.');return;}
   if(!A.tipo){alert('Elige qué tarea o rol quieres asignar.');return;}
+  var dias=(A.dias||[]).slice();
+  if(!dias.length){alert('Elige al menos un día.');return;}
   var sector=(A.sector||'').trim();
   if(A.tipo==='pedido'&&!sector){alert('Indica para qué servicio es el pedido semanal.');return;}
   var rr=window.rolesTecnicos&&rolesTecnicos[A.tipo];
   if(rr&&rr.tipoRegistro==='ronda'&&!sector){alert('Indica la unidad de la ronda.');return;}
-  var comp=window.TIPOS_COMPARTIDOS_JORNADA||{};
-  if(!comp[A.tipo]){
-    var c=Object.keys(AV.data).filter(function(o){var x=AV.data[o];return x&&x.tipo===A.tipo&&x.dia===A.dia&&x.nombre!==A.nombre&&(x.sector||'')===sector&&solapa(jk(x),A.jornada);})[0];
-    if(c){alert('⛔ "'+cfgTipo(A.tipo).l+'" ya está asignada ese día/jornada a '+AV.data[c].nombre+'. Elige otro día o jornada, o quítasela primero.');return;}
-  }
-  var dup=Object.keys(AV.data).some(function(o){var x=AV.data[o];return x&&x.tipo===A.tipo&&x.dia===A.dia&&x.nombre===A.nombre&&(x.sector||'')===sector&&jk(x)===A.jornada;});
-  if(dup){alert('⛔ '+A.nombre+' ya tiene esa asignación ese día y jornada.');return;}
-  var msgs=[],fe=fechaDia(A.dia);
-  try{if(fe&&typeof ausVentanasMin==='function'&&ausVentanasMin(A.nombre,fe).length)msgs.push('• '+A.nombre+' tiene una ausencia o permiso registrado el '+A.dia+'.');}catch(e){}
-  try{if(A.tipo==='apoyo_clinico'&&window.compSancion&&compSancion(A.nombre))msgs.push('• '+A.nombre+' tiene un compromiso no logrado vigente (sin rotaciones/Apoyo).');}catch(e){}
-  if(msgs.length&&!confirm('Revisa antes de guardar:\n'+msgs.join('\n')+'\n\n¿Agregar igual?'))return;
-  var o={dia:A.dia,nombre:A.nombre,tipo:A.tipo,texto:'',jornada:A.jornada};
-  if(sector)o.sector=sector;
-  escribir('new',null,o,function(){AV.add=null;pintar();});
+  var comp=window.TIPOS_COMPARTIDOS_JORNADA||{},bloq=[],aviso=[],nuevos=[];
+  dias.forEach(function(dia){
+    var dup=Object.keys(AV.data).some(function(o){var x=AV.data[o];return x&&x.tipo===A.tipo&&x.dia===dia&&x.nombre===A.nombre&&(x.sector||'')===sector&&jk(x)===A.jornada;});
+    if(dup){bloq.push('• '+dia+': '+A.nombre+' ya tiene esa asignación.');return;}
+    if(!comp[A.tipo]){
+      var c=Object.keys(AV.data).filter(function(o){var x=AV.data[o];return x&&x.tipo===A.tipo&&x.dia===dia&&x.nombre!==A.nombre&&(x.sector||'')===sector&&solapa(jk(x),A.jornada);})[0];
+      if(c){bloq.push('• '+dia+': ya está asignada a '+AV.data[c].nombre+'.');return;}
+    }
+    var fe=fechaDia(dia);
+    try{if(fe&&typeof ausVentanasMin==='function'&&ausVentanasMin(A.nombre,fe).length)aviso.push('• '+A.nombre+' tiene una ausencia o permiso el '+dia+'.');}catch(e){}
+    nuevos.push(dia);
+  });
+  try{if(A.tipo==='apoyo_clinico'&&window.compSancion&&compSancion(A.nombre))aviso.push('• '+A.nombre+' tiene un compromiso no logrado vigente (sin rotaciones/Apoyo).');}catch(e){}
+  if(!nuevos.length){alert('⛔ No se agregó nada:\n'+bloq.join('\n'));return;}
+  var txt=[];
+  if(bloq.length)txt.push('Se omitirán (no se pueden agregar):\n'+bloq.join('\n'));
+  if(aviso.length)txt.push('Revisa:\n'+aviso.join('\n'));
+  if(txt.length&&!confirm(txt.join('\n\n')+'\n\n¿Agregar '+nuevos.length+' día'+(nuevos.length>1?'s':'')+' ('+nuevos.map(function(d){return d.slice(0,3);}).join(', ')+')?'))return;
+  var left=nuevos.length;
+  nuevos.forEach(function(dia){
+    var o={dia:dia,nombre:A.nombre,tipo:A.tipo,texto:'',jornada:A.jornada};
+    if(sector)o.sector=sector;
+    escribir('new',null,o,function(){left--;if(left===0){AV.add=null;pintar();}});
+  });
 };
 window._avR=AV;
 })();
