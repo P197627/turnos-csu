@@ -8080,7 +8080,7 @@ function saveBorradorPreguntas(){
     var txt=div.querySelector('.pregTxt')?div.querySelector('.pregTxt').value:'';
     var ops=Array.from(div.querySelectorAll('.pregOp')).map(function(o){return o.value;});
     var corr=div.querySelector('.pregCorrecta:checked');
-    return {pregunta:txt,opciones:ops,correcta:corr?parseInt(corr.value):null};
+    var rt=div.querySelector('.pregRetro');return {pregunta:txt,opciones:ops,correcta:corr?parseInt(corr.value):null,retro:rt?rt.value:''};
   }).filter(function(p){return p.pregunta;});
   var contenido=document.getElementById('bibContenido')?document.getElementById('bibContenido').value:'';
   if(pregs.length||contenido)localStorage.setItem('tcsu_borrador_bib_'+S,JSON.stringify({titulo:titulo,pregs:pregs,contenido:contenido,ts:Date.now()}));
@@ -8105,7 +8105,7 @@ function cargarBorradorPreguntas(){
       if(div.querySelector('.pregTxt'))div.querySelector('.pregTxt').value=p.pregunta||'';
       var ops=div.querySelectorAll('.pregOp');
       (p.opciones||[]).forEach(function(op,i){if(ops[i])ops[i].value=op;});
-      if(p.correcta!==null){var r=div.querySelectorAll('.pregCorrecta')[p.correcta];if(r)r.checked=true;}
+      if(p.correcta!==null){var r=div.querySelectorAll('.pregCorrecta')[p.correcta];if(r)r.checked=true;}var rt2=div.querySelector('.pregRetro');if(rt2&&p.retro)rt2.value=p.retro;
     });
     var aviso=document.createElement('div');
     aviso.style.cssText='background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:6px;padding:8px 10px;margin-bottom:8px;font-size:11px;color:#fcd34d;display:flex;justify-content:space-between;align-items:center';
@@ -8405,7 +8405,7 @@ document.getElementById('addBibBtn').addEventListener('click',function(){
       var ops=Array.from(f.querySelectorAll('.pregOp')).map(function(o){return o.value.trim();});
       var correctaEl=f.querySelector('.pregCorrecta:checked');
       if(!pregTxt||ops.some(function(o){return !o;})||!correctaEl){errorPreg=true;return;}
-      var temaEl=f.querySelector('.pregTema');var tema=temaEl?temaEl.value.trim():'';var tipoEl=f.querySelector('.pregTipo:checked');var tipo=tipoEl?tipoEl.value:'simple';preguntas.push({pregunta:pregTxt,opciones:ops,correcta:parseInt(correctaEl.value),tema:tema||'General',tipo:tipo});
+      var temaEl=f.querySelector('.pregTema');var tema=temaEl?temaEl.value.trim():'';var tipoEl=f.querySelector('.pregTipo:checked');var tipo=tipoEl?tipoEl.value:'simple';var retroEl=f.querySelector('.pregRetro');var retro=retroEl?retroEl.value.trim():'';preguntas.push({pregunta:pregTxt,opciones:ops,correcta:parseInt(correctaEl.value),tema:tema||'General',tipo:tipo,retro:retro});
     });
     if(errorPreg||preguntas.length<5){alert('Completa todas las preguntas (texto, 4 opciones y marca la correcta). Mínimo 5 preguntas para una ficha obligatoria.');return;}
     doc.obligatoria=true;
@@ -18878,13 +18878,12 @@ function rondaVentana(fecha,unidad,persona){
     if(g>=3&&g<=5)return {ini:'11:00',fin:'12:00'};
     return null;
   }
-  // Dispensarios T2 (tarde): lun–mar 17:00–18:00 · mié–jue 16:00–17:00 · vie 15:00–16:00 · sáb 09:00–10:00
+  // Dispensarios T2 (tarde): lun–mar 17:00–18:00 · mié–jue 16:00–17:00 · vie 15:00–16:00 (sáb y dom sin T2)
   if(unidad==='disp1_t2'||unidad==='disp2_t2'){
     if(g===1||g===2)return {ini:'17:00',fin:'18:00'};
     if(g===3||g===4)return {ini:'16:00',fin:'17:00'};
     if(g===5)return {ini:'15:00',fin:'16:00'};
-    if(g===6)return {ini:'09:00',fin:'10:00'};
-    return null;
+    return null; // sábado no hay T2: solo ronda T1 (09:00–09:15)
   }
   if(g>=1&&g<=4)return {ini:'07:45',fin:'08:00'};
   if(g===5)return {ini:'08:00',fin:'08:15'};
@@ -25775,7 +25774,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.18 · 26-nov 16:20';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.20 · 29-nov 17:30';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
