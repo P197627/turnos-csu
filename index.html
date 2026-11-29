@@ -866,6 +866,7 @@ body.gx-light button.tcb,body.gx-light button.tcb *{color:#fff!important}
 .av-c.sel{outline:2px solid #0f2540}.av-c{cursor:grab;position:relative}.av-c:active{cursor:grabbing}.av-ct{cursor:pointer}
 .av-q{display:none;gap:3px;margin-top:4px}.av-c:hover .av-q,.av-c.sel .av-q{display:flex}
 .av-q button{flex:1;border:1px solid rgba(15,37,64,.25);background:rgba(255,255,255,.8);color:#0f2540;border-radius:6px;padding:2px 0;font-size:10px;font-weight:700;font-family:inherit;cursor:pointer}.av-q button.on{background:#0f2540;color:#fff}
+.av-q button.av-rm{flex:0 0 28px;background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
 .av-dz.over{background:#dbeafe;outline:2px dashed #2563eb;outline-offset:-2px}
 @media(hover:none){.av-q{display:flex}}
 
@@ -25813,7 +25814,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.23 · 29-nov 19:25';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.24 · 29-nov 19:40';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
@@ -27696,7 +27697,7 @@ function pintar(){
     h+='<tr><td class="av-n"><b>'+esc(n)+'</b><small>'+(cuenta[n]||0)+' asig.</small></td>';
     DIAS.forEach(function(d){
       var cs=vis.filter(function(k){var t=AV.data[k];return t.nombre===n&&t.dia===d&&(AV.jor==='todas'||jk(t)===AV.jor);});
-      h+='<td class="av-dz" ondragover="avOver(event)" ondragleave="avLeave(event)" ondrop="avDrop(event,'+JSON.stringify(n).replace(/"/g,'&quot;')+',\''+d+'\')">'+cs.map(function(k){var t=AV.data[k],j=jk(t);return '<div class="av-c av-'+j+(AV.sel===k?' sel':'')+'" draggable="true" ondragstart="avDrag(event,\''+k+'\')" ondragend="avDragEnd()"><div class="av-ct" onclick="avSel(\''+k+'\')"><span>'+etiqueta(t)+'</span><i>'+JOR[j]+'</i></div><div class="av-q">'+['am','pm','dia'].map(function(q){return '<button class="'+(q===j?'on':'')+'" title="Cambiar a '+JOR[q]+'" onclick="avJorRapida(\''+k+'\',\''+q+'\')">'+(q==='am'?'AM':q==='pm'?'PM':'Día')+'</button>';}).join('')+'</div></div>';}).join('')+'</td>';
+      h+='<td class="av-dz" ondragover="avOver(event)" ondragleave="avLeave(event)" ondrop="avDrop(event,'+JSON.stringify(n).replace(/"/g,'&quot;')+',\''+d+'\')">'+cs.map(function(k){var t=AV.data[k],j=jk(t);return '<div class="av-c av-'+j+(AV.sel===k?' sel':'')+'" draggable="true" ondragstart="avDrag(event,\''+k+'\')" ondragend="avDragEnd()"><div class="av-ct" onclick="avSel(\''+k+'\')"><span>'+etiqueta(t)+'</span><i>'+JOR[j]+'</i></div><div class="av-q">'+['am','pm','dia'].map(function(q){return '<button class="'+(q===j?'on':'')+'" title="Cambiar a '+JOR[q]+'" onclick="avJorRapida(\''+k+'\',\''+q+'\')">'+(q==='am'?'AM':q==='pm'?'PM':'Día')+'</button>';}).join('')+'<button class="av-rm" title="Eliminar asignación" onclick="avEliminar(\''+k+'\')">🗑</button></div></div>';}).join('')+'</td>';
     });
     h+='</tr>';
   });
@@ -27746,8 +27747,8 @@ window.avDrop=function(e,nombre,dia){
   var t=AV.data[k];if(!t)return;
   aplicar(k,{nombre:nombre,dia:dia,jornada:jk(t)});
 };
-window.avEliminar=function(){
-  var k=AV.sel,t=AV.data[k];if(!t)return;
+window.avEliminar=function(kk){
+  var k=kk||AV.sel,t=AV.data[k];if(!t)return;
   if(!confirm('¿Eliminar "'+cfgTipo(t.tipo).l+'" de '+t.nombre+' ('+t.dia+', '+JOR[jk(t)]+')?'))return;
   ref(k).remove().then(function(){delete AV.data[k];AV.sel=null;AV.edit=null;pintar();}).catch(function(e){alert('No se pudo eliminar: '+(e&&e.message||e));});
 };
