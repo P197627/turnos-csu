@@ -872,6 +872,7 @@ body.gx-light button.tcb,body.gx-light button.tcb *{color:#fff!important}
 .av-sel,.av-in{width:100%;padding:9px;border:1px solid #cbd9e6;border-radius:9px;font-size:13px;font-family:inherit;background:#fff;color:#0f2540}
 .av-lm{font-size:11px;font-weight:700;color:#64748b}.av-pn{font-size:11px;font-weight:800;color:#b45309}.av-ok{font-size:11px;font-weight:700;color:#047857}
 .av-gp{margin-top:12px;background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:12px}.av-gp b{display:block;font-size:14px;color:#9a3412}.av-gp p{font-size:12px;color:#7c2d12;margin:4px 0 8px}
+.av-okp{background:#ecfdf5;border-color:#6ee7b7}.av-okp b{color:#047857}.av-okp p{color:#065f46}
 .av-gr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #fed7aa;font-size:12px;color:#0f2540}.av-gr .av-p{margin:0;flex-shrink:0}
 .av-dz.over{background:#dbeafe;outline:2px dashed #2563eb;outline-offset:-2px}
 @media(hover:none){.av-q{display:flex}}
@@ -25820,7 +25821,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.27 · 29-nov 20:40';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.28 · 29-nov 21:00';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
@@ -27643,7 +27644,7 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
 <script>
 (function(){
 // ═══ Vista de asignaciones: todos los colaboradores × días, con jornada; mover / cambiar jornada y día / eliminar ═══
-var AV={sem:null,data:{},grupo:'todos',jor:'todas',sel:null,edit:null,add:null,modo:'auto',pend:{},base:[],hora:'',gaps:null};
+var AV={sem:null,data:{},grupo:'todos',jor:'todas',sel:null,edit:null,add:null,modo:'auto',pend:{},base:[],hora:'',gaps:null,ver:null};
 var DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 var JOR={am:'🌅 AM',pm:'🌇 PM',dia:'☀️ Todo el día'};
 function jk(t){var j=t&&t.jornada;return j==='am'||j==='pm'?j:'dia';}
@@ -27730,6 +27731,38 @@ window.avGapCerrar=function(){avFin();};
 window.avGapVolver=function(){AV.gaps=null;pintar();};
 window.avPendGuardar=function(){avGuardarTodo(function(){AV.gaps=null;avRevisarHuecos();});};
 window.avPendDescartar=function(){avDescartar(function(){AV.gaps=null;avRevisarHuecos();});};
+// ── Verificación: ¿todo lo que está en uso tiene responsable? ──
+var V_DIARIO={temp_ester:1,temp_pabellon:1,temp_box:1,temp_refri:1,conductividad:1,autoclave:1,radiografias:1};
+function verificar(){
+  var M=medibles(),res=[],items=Object.keys(AV.data).map(function(k){return AV.data[k];}).filter(function(t){return t&&t.tipo&&t.nombre;});
+  var opc={dispensario_2:1,dispensario_3:1};
+  Object.keys(M).filter(function(t){return (typeof tipoActivo!=='function'||tipoActivo(t))&&!opc[t];}).forEach(function(t){
+    var its=items.filter(function(x){return x.tipo===t;});
+    if(V_DIARIO[t]){
+      DIAS.slice(0,5).forEach(function(d){
+        var jors=t==='temp_refri'?['am','pm']:['dia'];
+        jors.forEach(function(j){if(!cubierto({tipo:t,sector:'',dia:d,jornada:j},its.map(function(x){return Object.assign({},x,{sector:''});}))){
+          var g=res.filter(function(r){return r.tipo===t&&r.jornada===j&&!r.semana;})[0];
+          if(g)g.dias.push(d);else res.push({tipo:t,jornada:j,sector:'',dias:[d]});}});
+      });
+    }else if(!its.length){
+      res.push({tipo:t,jornada:'dia',sector:'',dias:[],semana:true});
+    }
+  });
+  return res;
+}
+window.avVerificar=function(){
+  if(AV.add||AV.sel){AV.add=null;AV.sel=null;AV.edit=null;}
+  AV.gaps=null;AV.ver={lista:verificar()};pintar();
+  var s=document.querySelector('#avOv .av-gp');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});
+};
+window.avVerCerrar=function(){AV.ver=null;pintar();};
+window.avVerAsignar=function(i){
+  var it=AV.ver&&AV.ver.lista[i];if(!it)return;
+  AV.ver=null;AV.sel=null;AV.edit=null;
+  AV.add={nombre:'',dia:it.dias[0]||'',dias:it.dias.slice(),tipo:it.tipo,jornada:it.jornada,sector:it.sector};pintar();
+  var s=document.querySelector('#avOv .av-sh');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});
+};
 function cargar(){
   return ref().once('value').then(function(sn){AV.data=sn.val()||{};AV.pend={};AV.hora='';AV.gaps=null;AV.base=slotsDe(AV.data);pintar();});
 }
@@ -27762,7 +27795,7 @@ function pintar(){
   h+='<div class="av-top"><span class="av-lm">Guardado:</span><button class="av-f'+(AV.modo==='auto'?' on':'')+'" onclick="avModo(\'auto\')">⚡ Automático</button><button class="av-f'+(AV.modo==='manual'?' on':'')+'" onclick="avModo(\'manual\')">💾 Manual</button><span class="av-sp"></span>'+
     (AV.modo==='manual'?(nPend()?'<span class="av-pn">● '+nPend()+' cambio'+(nPend()>1?'s':'')+' sin guardar</span><button class="av-f" onclick="avDescartar()">Descartar</button><button class="av-f on" onclick="avGuardarTodo()">💾 Guardar</button>':'<span class="av-ok">✓ Todo guardado'+(AV.hora?' · '+AV.hora:'')+'</span>'):'<span class="av-ok">✓ Se guarda solo'+(AV.hora?' · último cambio '+AV.hora:'')+'</span>')+'</div>';
   var ids2=semIds(),pos=ids2.indexOf(AV.sem);
-  h+='<div class="av-top"><button class="av-f" onclick="avSem(-1)"'+(pos<=0?' disabled':'')+'>◀</button><span class="av-sem">Semana '+esc(semLabel(AV.sem))+(AV.sem===W?' · actual':'')+'</span><button class="av-f" onclick="avSem(1)"'+(pos>=ids2.length-1?' disabled':'')+'>▶</button></div>';
+  h+='<div class="av-top"><button class="av-f" onclick="avSem(-1)"'+(pos<=0?' disabled':'')+'>◀</button><span class="av-sem">Semana '+esc(semLabel(AV.sem))+(AV.sem===W?' · actual':'')+'</span><button class="av-f" onclick="avSem(1)"'+(pos>=ids2.length-1?' disabled':'')+'>▶</button><span class="av-sp"></span><button class="av-f on" onclick="avVerificar()">✔ Verificar asignaciones</button></div>';
   h+='<div class="av-top">'+f(AV.grupo,'todos','avGrupo(\'todos\')')+'Todos</button>'+f(AV.grupo,'clinicos','avGrupo(\'clinicos\')')+'Clínicos</button>'+f(AV.grupo,'internos','avGrupo(\'internos\')')+'Internos</button><span class="av-sp"></span>'+
     f(AV.jor,'todas','avJor(\'todas\')')+'Todas</button>'+f(AV.jor,'am','avJor(\'am\')')+'🌅 AM</button>'+f(AV.jor,'pm','avJor(\'pm\')')+'🌇 PM</button>'+f(AV.jor,'dia','avJor(\'dia\')')+'☀️ Todo el día</button></div>';
   h+='<div class="av-sc"><table class="av-tb"><tr><th>Colaborador</th>'+DIAS.map(function(d){return '<th>'+d.slice(0,3)+'</th>';}).join('')+'</tr>';
@@ -27797,6 +27830,14 @@ function pintar(){
       '<div class="av-l">DÍA</div><div>'+DIAS.map(function(d){return pill(E.dia===d,'avEd(\'dia\',\''+d+'\')',d.slice(0,3));}).join('')+'</div>'+
       '<button class="tcb av-go" onclick="avGuardar()">Guardar cambio</button><button class="av-del" onclick="avEliminar()">🗑 Eliminar asignación</button><button class="av-x" onclick="avCerrarEd()">Cancelar</button>'+
       '<p class="ta-vacio">Lo ya registrado (temperaturas, rondas) no se modifica. Solo afecta a esta semana.</p></div>';
+  }
+  if(AV.ver){
+    var vl=AV.ver.lista,pv;
+    if(!vl.length)pv='<div class="av-gp av-okp"><b>✔ Todo asignado</b><p>Todo lo que tienes en uso tiene responsable esta semana.</p><button class="av-x" onclick="avVerCerrar()">Cerrar</button></div>';
+    else pv='<div class="av-gp"><b>⚠ Hay '+vl.length+(vl.length>1?' asignaciones':' asignación')+' sin cubrir</b><p>Revisé lo que tienes encendido en «Asignaciones en uso» (sin las que no se miden ni las apagadas).</p>'+
+      vl.map(function(sl,i){return '<div class="av-gr"><span>'+etiqueta({tipo:sl.tipo,sector:sl.sector})+' · '+(sl.semana?'nadie la tiene esta semana':'falta '+esc(sl.dias.length===5?'Lun–Vie':sl.dias.map(function(d){return d.slice(0,3);}).join(', '))+' · '+JOR[sl.jornada])+'</span><button class="av-p on" onclick="avVerAsignar('+i+')">Asignar</button></div>';}).join('')+
+      '<p style="margin-top:8px">Regla: temperaturas, conductividad, autoclave y radiografías deben estar de lunes a viernes (refrigeradores, AM y PM). Las demás, al menos una vez en la semana. Las que no apliquen, apágalas en «Asignaciones en uso».</p><button class="av-x" onclick="avVerCerrar()">Cerrar</button></div>';
+    h+=pv;
   }
   if(AV.gaps){
     var g=AV.gaps,pg='';
