@@ -25821,7 +25821,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.31 · 30-nov 08:30';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.32 · 30-nov 09:50';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
@@ -27264,7 +27264,7 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
         +(R.ev?'<span style="font-size:11.5px;color:rgba(255,255,255,.6)">Eval '+p.ev.resp+'/'+p.ev.esp+'</span>':'')+(R.ta?'<span style="font-size:11.5px;color:rgba(255,255,255,.6)">Tareas '+p.ta.cumpl+'/'+p.ta.asig+'</span>':'')
         +'<span style="min-width:44px;text-align:right;font-weight:900;color:'+col(p.pct)+'">'+(p.pct==null?'—':p.pct+'%')+'</span></summary>'+detalleHtml(p,i)+'</details>';
     });
-    h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn-add" onclick="infPdf()" style="background:#0891b2">📄 Descargar PDF</button><button class="btn-add" onclick="infExcel()" style="background:#16a34a">📊 Descargar Excel</button></div>';
+    h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn-add" onclick="infPdf()" style="background:#0891b2">📄 Descargar PDF</button><button class="btn-add" onclick="infPdfGerencia()" style="background:#7c3aed">🏛 Informe a Gerencia (PDF)</button><button class="btn-add" onclick="infExcel()" style="background:#16a34a">📊 Descargar Excel</button></div><label style="display:block;margin-top:8px;font-size:12px;color:#cbd5e1"><input type="checkbox" '+(ST.cod?'checked ':'')+'onchange="infCod(this.checked)"> Informe a Gerencia: identificar a las personas con códigos (A, B, C…) en vez de nombres</label>';
     h+='<div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:8px">Las ausencias aprobadas y los feriados no cuentan en contra. Una semana sin preguntas para el grupo no suma días de evaluación esperados.</div>';
     box.innerHTML=h;
   }
@@ -27347,6 +27347,84 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
   };
 
   // ═════════ Excel ═════════
+  // ═════════ Informe a Gerencia (KPIs del equipo + por persona, con metodología) ═════════
+  var META_G=80;
+  function gerCalc(){
+    var fs=R.filas,T=R.T;
+    function rondas(p){var a=0,c=0;p.ta.items.forEach(function(x){if(x.aus)return;if(String(x.hora).indexOf('Ronda')===0){a++;if(x.ok)c++;}});return {a:a,c:c};}
+    var RT={a:0,c:0};fs.forEach(function(p){var r=rondas(p);p._ro=r;RT.a+=r.a;RT.c+=r.c;});
+    // tendencia por semana (lunes de cada semana del período)
+    var W2={};
+    function sk(f){var id=semDeFecha(f);return id?semanas[id].ini:f;}
+    fs.forEach(function(p){
+      p.ta.items.forEach(function(x){if(x.aus)return;var k=sk(x.f),w=W2[k]||(W2[k]={tc:0,ta:0,er:0,ee:0});w.ta++;if(x.ok)w.tc++;});
+      p.ev.dias.forEach(function(d){var k=sk(d.f),w=W2[k]||(W2[k]={tc:0,ta:0,er:0,ee:0});w.ee++;if(d.ok)w.er++;});
+    });
+    var sem=Object.keys(W2).sort().map(function(k){var w=W2[k];return {ini:k,pt:pct(w.tc,w.ta),pe:pct(w.er,w.ee),pg:pct(w.tc+w.er,w.ta+w.ee)};});
+    // compromisos del período
+    var C0=window.compromisos||{},cp={cre:0,cer:0,log:0,par:0,nol:0,vig:0};
+    Object.keys(C0).forEach(function(id){var c=C0[id];if(!c||!c.ini||c.equipo==='admin')return;
+      if(c.ini>R.fin||(c.fin&&c.fin<R.ini)){return;}
+      cp.cre++;if(c.estado==='cerrado'){cp.cer++;if(c.resultado==='logrado')cp.log++;else if(c.resultado==='parcial')cp.par++;else if(c.resultado==='no_logrado')cp.nol++;}else cp.vig++;});
+    var aus=fs.reduce(function(a,p){return a+p.ta.aus;},0);
+    var bajo=fs.filter(function(p){return p.pct!=null&&p.pct<META_G;}).length;
+    return {fs:fs,T:T,RT:RT,sem:sem,cp:cp,aus:aus,bajo:bajo};
+  }
+  window.infPdfGerencia=function(){
+    if(!R)return;
+    var J=(window.jspdf&&window.jspdf.jsPDF)?window.jspdf.jsPDF:(window.jsPDF||null);
+    if(!J){alert('No se pudo cargar el generador de PDF.');return;}
+    var G=gerCalc(),T=G.T,doc=new J({unit:'pt',format:'a4'}),M=40,PW=595,PH=842,CW=PW-2*M,y=M;
+    var cod=!!ST.cod;
+    function chk(n){if(y+n>PH-60){doc.addPage();y=M;}}
+    function tx(t,x,yy,o){doc.text(String(t),x,yy,o);}
+    function P(v){return v==null?'-':v+'%';}
+    function est(v){return v==null?'Sin datos':v>=META_G?'Cumple':'Bajo la meta';}
+    function h2(t){chk(30);y+=6;doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(15,60,90);tx(t,M,y);y+=14;}
+    function par(t,sz){doc.setFont('helvetica','normal');doc.setFontSize(sz||9.5);doc.setTextColor(40,40,40);var l=doc.splitTextToSize(t,CW);chk(l.length*12+4);l.forEach(function(s){tx(s,M,y);y+=12;});}
+    function fila(c,xs,b,i){chk(17);if(b){doc.setFillColor(15,60,90);doc.rect(M,y-10,CW,15,'F');}else if(i%2===0){doc.setFillColor(243,246,250);doc.rect(M,y-10,CW,15,'F');}
+      doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(9);doc.setTextColor(b?255:30,b?255:30,b?255:30);
+      c.forEach(function(t,k){if(k===0)tx(t,M+4,y);else tx(t,M+xs[k],y,{align:'right'});});y+=15;}
+    doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(15,60,90);tx('Centro de Salud USS - Valdivia',M,y);y+=18;
+    doc.setFontSize(13);tx('Informe de desempeño del equipo clínico',M,y);y+=16;
+    doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(60,60,60);
+    tx('Período: '+fLarga(R.ini)+' al '+fLarga(R.fin)+' · '+R.fechas.length+' día(s) contado(s) · '+R.nSem+' semana(s) · Corte de datos: '+fLarga(hoyStr()),M,y);y+=8;
+    doc.setDrawColor(15,60,90);doc.setLineWidth(1);doc.line(M,y,PW-M,y);y+=16;
+    h2('1. Resumen');
+    var nk=G.fs.filter(function(p){return p.pct!=null;}).length;
+    par('El equipo alcanzó un cumplimiento global de '+P(T.pg)+' ('+(T.er+T.tc)+' de '+(T.ee+T.ta)+' obligaciones medidas), con una meta mínima de '+META_G+'%. '+G.bajo+' de '+nk+' integrante(s) con datos se ubican bajo la meta. Todas las personas se miden con la misma regla; la meta y las fórmulas están fijadas antes de la medición.');
+    h2('2. Indicadores del equipo (meta: '+META_G+'% o más)');
+    var xs=[0,350,420,PW-2*M-4];
+    fila(['Indicador','Resultado','Meta','Estado'],xs,true,0);
+    [['K1 Tareas medibles asignadas',P(T.pt)+' ('+T.tc+'/'+T.ta+')',T.pt],['K2 Evaluación diaria',P(T.pe)+' ('+T.er+'/'+T.ee+')',T.pe],['K3 Rondas programadas',P(pct(G.RT.c,G.RT.a))+' ('+G.RT.c+'/'+G.RT.a+')',pct(G.RT.c,G.RT.a)],['Índice global (K1 + K2)',P(T.pg),T.pg]].forEach(function(r,i){
+      fila([r[0],r[1],META_G+'%',est(r[2])],xs,false,i);});
+    y+=4;par('K1: tareas medibles cumplidas / asignadas. K2: evaluaciones diarias respondidas / esperadas (lun-vie, con turno). K3: rondas cumplidas en su ventana horaria / programadas (subconjunto de K1). Índice global: (K1 + K2 cumplidos) / (K1 + K2 esperados).',8.5);
+    h2('3. Tendencia semanal');
+    if(G.sem.length){var xs2=[0,260,370,PW-2*M-4];fila(['Semana (inicio)','Tareas','Evaluación','Global'],xs2,true,0);
+      G.sem.forEach(function(w,i){fila([fLarga(w.ini),P(w.pt),P(w.pe),P(w.pg)],xs2,false,i);});}else par('Sin datos en el período.');
+    h2('4. Resultado por persona'+(cod?' (identificadas con código)':''));
+    var xs3=[0,255,325,385,PW-2*M-4];
+    fila(['Persona','Tareas','Evaluación','Rondas','Global'],xs3,true,0);
+    G.fs.forEach(function(p,i){var ro=p._ro;fila([(cod?'Colaborador '+String.fromCharCode(65+i%26)+(i>=26?Math.floor(i/26):''):p.nombre.slice(0,36)),R.ta?p.ta.cumpl+'/'+p.ta.asig:'-',R.ev?p.ev.resp+'/'+p.ev.esp:'-',ro.a?ro.c+'/'+ro.a:'-',P(p.pct)+' · '+est(p.pct)],xs3,false,i);});
+    y+=4;par('Las tareas en jornada de ausencia aprobada, las licencias y los feriados no cuentan en contra ('+G.aus+' tarea(s) excluida(s) en este período).',8.5);
+    h2('5. Proceso de mejora (compromisos del equipo clínico)');
+    par('Compromisos con plazo dentro del período: '+G.cp.cre+' · cerrados '+G.cp.cer+' (logrados '+G.cp.log+', parciales '+G.cp.par+', no logrados '+G.cp.nol+') · vigentes '+G.cp.vig+'. Cada compromiso se informa por escrito a la persona, con sus acuerdos, métricas y plazos.');
+    h2('6. Metodología y límites');
+    par('Fuente: registros de GESTHOR con fecha y hora (turnos, tareas asignadas, rondas y evaluaciones). Solo se miden tareas definidas como medibles. La misma regla se aplica a todas las personas del equipo y a todas las semanas del período.');
+    par('Límites: este informe mide cumplimiento de obligaciones registrables; no mide por sí solo la calidad clínica directa ni el trato al paciente, que se evalúan mediante supervisión. Una persona con pocos días medidos tiene menor confiabilidad estadística.');
+    chk(110);y+=20;
+    var cx=PW/2;
+    if(firmaJefe&&firmaJefe.img){try{doc.addImage(firmaJefe.img,'PNG',cx-86,y,100,34);}catch(e){}}
+    if(typeof LM_TIMBRE!=='undefined'){try{doc.addImage(LM_TIMBRE,'PNG',cx+20,y-6,76,35);}catch(e){}}
+    y+=40;doc.setDrawColor(30,30,30);doc.setLineWidth(0.6);doc.line(cx-100,y,cx+100,y);y+=12;
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(20,20,20);tx('Patricio Baeza Aguilar',cx,y,{align:'center'});y+=12;
+    doc.setFont('helvetica','normal');doc.setFontSize(9);tx('Director Técnico y Enfermero Jefe · Centro de Salud USS - Valdivia',cx,y,{align:'center'});
+    if(!(firmaJefe&&firmaJefe.img)){y+=12;doc.setFontSize(8);doc.setTextColor(150,60,60);tx('(Firma digital aún no guardada: crea "Mi firma" en la app)',cx,y,{align:'center'});}
+    var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(130,130,130);tx('Página '+i+' de '+n,PW-M,PH-24,{align:'right'});tx('GESTHOR · Informe a Gerencia',M,PH-24);}
+    doc.save('Informe_Gerencia_'+R.ini+'_a_'+R.fin+'.pdf');
+  };
+  window.infCod=function(v){ST.cod=!!v;};
+
   window.infExcel=function(){
     if(!R)return;
     if(typeof XLSX==='undefined'){alert('No se pudo cargar el generador de Excel.');return;}
@@ -27370,7 +27448,6 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     XLSX.writeFile(wb,'Informe_cumplimiento_'+R.ini+'_a_'+R.fin+'.xlsx');
   };
 })();
-
 /* ===== COMP v1: compromisos de mejora (clínico: Director Técnico · administrativo: Jefa de Operaciones) ===== */
 (function(){
   var CACHE={};            // id -> {m,v} medida calculada
@@ -27669,7 +27746,7 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     try{Z.v=ventana();}catch(e){Z.cargando=false;Z.err=true;pintarPanel();return;}
     var pD=sedeRef('compDescartes').once('value').then(function(s){return s.val()||{};}).catch(function(){return {};});
     var pL;try{pL=eq==='admin'?Promise.resolve(sugAdmin(Z.v)):sugClinico(Z.v);}catch(e){pL=Promise.reject(e);}
-    return Promise.all([pL,pD]).then(function(r){Z.lista=r[0].sort?r[0].sort(function(a,b){return a.pct-b.pct;}):r[0];Z.desc=r[1];})
+    return Promise.all([pL,pD]).then(function(r){Z.lista=r[0].sort?r[0].sort(function(a,b){return a.pct-b.pct;}):r[0];Z.lista.forEach(function(x){x.vIni=Z.v.ini;x.vFin=Z.v.fin;});Z.desc=r[1];})
       .catch(function(){Z.err=true;}).then(function(){Z.cargando=false;pintarPanel();});
   }
   function dKey(eq,v,n){return eq+'_'+v.ini+'_'+String(n).replace(/[^A-Za-z0-9]/g,'_');}
@@ -27699,6 +27776,7 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     var ini=suma(hoyStr(),1),ob={nombre:s.nombre,key:s.key||'',equipo:s.equipo,texto:s.texto,apoyo:'',ini:ini,fin:suma(ini,SUG_PLAZO-1),estado:'enviado',creadoPor:creador(s.equipo),creado:Date.now(),sugerido:true};
     if(s.equipo==='admin')ob.metaPct=80;else{ob.metaTareas=80;ob.metaEval=80;}
     if(s.pend&&s.pend.length)ob.pend=s.pend.slice(0,12);
+    if(s.vIni){ob.medIni=s.vIni;ob.medFin=s.vFin;ob.medPct=s.pct;}
     return ob;
   }
   window.compSugEnviar=function(i){
@@ -27746,7 +27824,7 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     var ac=c.acept?'Aceptado en GESTHOR el '+fl(ymd(new Date(c.acept.ts)))+'.':'Pendiente de aceptación en GESTHOR (pantalla de inicio).';
     var cm=c.comentarios?Object.values(c.comentarios).sort(function(a,b){return a.ts-b.ts;}).map(function(x){return '  - '+x.quien+' ('+fl(ymd(new Date(x.ts)))+'): '+x.texto;}).join('\n'):'';
     var cuerpo='Hola '+pn+',\n\nGracias por la reunión. Este es el resumen de lo acordado, para que quede registro del proceso.\n\n'
-     +'1. SITUACIÓN OBSERVADA\n'+(c.pend&&c.pend.length?c.pend.map(function(x){return '• '+x;}).join('\n'):'• Cumplimiento bajo la meta en la medición de GESTHOR.')+'\n\n'
+     +'1. SITUACIÓN OBSERVADA\n'+(c.medIni?'• Datos medidos del '+fl(c.medIni)+' al '+fl(c.medFin)+(c.medPct!=null?'. Tu cumplimiento en ese período fue de '+c.medPct+'%.':'.')+'\n• El mínimo esperado de cumplimiento para todo el equipo es '+(adm?(c.metaPct||80):(c.metaTareas||80))+'% o más. Cumplir las tareas y evaluaciones asignadas dentro de su horario es parte de las funciones del cargo y del buen servicio al paciente.\n':'• El mínimo esperado de cumplimiento para todo el equipo es '+(adm?(c.metaPct||80):(c.metaTareas||80))+'% o más.\n')+(c.pend&&c.pend.length?c.pend.map(function(x){return '• '+x;}).join('\n'):'• Cumplimiento bajo la meta en la medición de GESTHOR.')+'\n\n'
      +'2. ACUERDOS\n• Compromiso: '+c.texto+'\n'+(c.apoyo?'• Apoyo de jefatura: '+c.apoyo+'\n':'')+'\n'
      +'3. MÉTRICAS ESPERADAS\n'+met+'\n• Se miden automáticamente en GESTHOR, con la misma regla para todo el equipo.\n\n'
      +'4. PLAZOS\n• Inicio: '+fl(c.ini)+'\n• Cierre y evaluación del resultado: '+fl(c.fin)+'\n• Puedes ver tu avance en cualquier momento en tu pantalla de inicio.\n\n'
