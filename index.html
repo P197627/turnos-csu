@@ -25821,7 +25821,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.33 · 30-nov 10:30';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.34 · 30-nov 11:00';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
@@ -27035,7 +27035,8 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
 })();
 /* ===== INF v1: Informe de cumplimiento por período (general + por persona, con detalle de tareas y horario) ===== */
 (function(){
-  var ST={modo:'sem',sel:{},excl:{},desde:'',hasta:'',mes:'',quien:'todos',persona:'',ev:true,ta:true,det:'todo'};
+  var ST={modo:'sem',sel:{},excl:{},desde:'',hasta:'',mes:'',quien:'todos',persona:'',ev:true,ta:true,det:'todo',acc:'Reunión de desempeño con personas bajo la meta | Enfermero Jefe | 07-12-2026\nFormalización de planes de mejora | Jefaturas | 11-12-2026\nRevisión de tareas relacionadas con clínica privada | Dirección Técnica | 15-12-2026\nSeguimiento semanal | Supervisión | Permanente'};
+  try{var _a=window.localStorage.getItem('gesthor_inf_acc');if(_a!=null)ST.acc=_a;}catch(e){}
   var R=null; // último resultado calculado
   var DIAS_C=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   function E(s){return (typeof esc==='function')?esc(s):String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -27264,7 +27265,7 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
         +(R.ev?'<span style="font-size:11.5px;color:rgba(255,255,255,.6)">Eval '+p.ev.resp+'/'+p.ev.esp+'</span>':'')+(R.ta?'<span style="font-size:11.5px;color:rgba(255,255,255,.6)">Tareas '+p.ta.cumpl+'/'+p.ta.asig+'</span>':'')
         +'<span style="min-width:44px;text-align:right;font-weight:900;color:'+col(p.pct)+'">'+(p.pct==null?'—':p.pct+'%')+'</span></summary>'+detalleHtml(p,i)+'</details>';
     });
-    h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn-add" onclick="infPdf()" style="background:#0891b2">📄 Descargar PDF</button><button class="btn-add" onclick="infPdfGerencia()" style="background:#7c3aed">🏛 Informe a Gerencia (PDF)</button><button class="btn-add" onclick="infExcel()" style="background:#16a34a">📊 Descargar Excel</button></div><label style="display:block;margin-top:8px;font-size:12px;color:#cbd5e1"><input type="checkbox" '+(ST.cod?'checked ':'')+'onchange="infCod(this.checked)"> Informe a Gerencia: identificar a las personas con códigos (A, B, C…) en vez de nombres</label>';
+    h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn-add" onclick="infPdf()" style="background:#0891b2">📄 Descargar PDF</button><button class="btn-add" onclick="infPdfGerencia()" style="background:#7c3aed">🏛 Informe a Gerencia (anónimo)</button><button class="btn-add" onclick="infPdfSup()" style="background:#475569">🔎 Informe de supervisión (con nombres)</button><button class="btn-add" onclick="infExcel()" style="background:#16a34a">📊 Descargar Excel</button></div><div style="margin-top:12px;font-size:12px;color:#cbd5e1">Acciones comprometidas para el informe a Gerencia (una por línea: Acción | Responsable | Fecha)</div><textarea oninput="infAcc(this.value)" rows="5" style="width:100%;box-sizing:border-box;margin-top:5px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px;font-family:inherit;font-size:12px">'+E(ST.acc)+'</textarea>';
     h+='<div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:8px">Las ausencias aprobadas y los feriados no cuentan en contra. Una semana sin preguntas para el grupo no suma días de evaluación esperados.</div>';
     box.innerHTML=h;
   }
@@ -27403,12 +27404,12 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     var wd=[1,2,3,4,5,6].map(function(g){var w=WD[g]||{ok:0,n:0};return {l:WDn[g],p:w.n?w.ok/w.n*100:null,n:w.n};});
     return {fs:fs,T:T,RT:RT,sem:sem,cp:cp,aus:aus,dias:dias,tot:tot,pbar:pbar*100,ci:wilson(tot.ok,tot.n),b:b,a:a,r2:r2,run:best,cpk:cpk,pareto:pareto,inc:inc,vals:vals,mu:mu,sd:sd,q1:q(.25),q2:q(.5),q3:q(.75),fallosBajo:fallosBajo,fallosTot:fallosTot,bajoN:bajoN,sinPlan:sinPlan,wd:wd};
   }
-  window.infPdfGerencia=function(){
+  function gerPdf(anon){
     if(!R)return;
     var J=(window.jspdf&&window.jspdf.jsPDF)?window.jspdf.jsPDF:(window.jsPDF||null);
     if(!J){alert('No se pudo cargar el generador de PDF.');return;}
     var G=gerCalc(),T=G.T,doc=new J({unit:'pt',format:'a4'}),M=40,PW=595,PH=842,CW=PW-2*M,y=M;
-    var cod=!!ST.cod;
+    var cod=!!anon;
     function chk(n){if(y+n>PH-60){doc.addPage();y=M;}}
     function tx(t,x,yy,o){doc.text(String(t),x,yy,o);}
     function P(v){return v==null?'-':Math.round(v)+'%';}
@@ -27432,7 +27433,8 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     function dash(a,b){try{doc.setLineDashPattern(a,b);}catch(e){}}
     // ── Página 1: portada y resumen ──
     doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(15,60,90);tx('Centro de Salud USS - Valdivia',M,y);y+=18;
-    doc.setFontSize(13);tx('Informe técnico de desempeño del equipo clínico',M,y);y+=16;
+    doc.setFontSize(13);tx('Informe técnico de desempeño del equipo clínico',M,y);y+=15;
+    doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(124,58,237);tx(anon?'Versión para Gerencia · personas identificadas con códigos':'Versión de supervisión · uso interno de la Dirección Técnica (con nombres)',M,y);y+=13;
     doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(60,60,60);
     tx('Período: '+fLarga(R.ini)+' al '+fLarga(R.fin)+' · '+R.fechas.length+' día(s) contado(s) · '+R.nSem+' semana(s) · Corte de datos: '+fLarga(hoyStr()),M,y);y+=8;
     doc.setDrawColor(15,60,90);doc.setLineWidth(1);doc.line(M,y,PW-M,y);y+=16;
@@ -27440,7 +27442,22 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     var nk=G.fs.filter(function(p){return p.pct!=null;}).length;
     var nCum=G.fs.filter(function(p){return p._cls==='cumple';}).length,nBajo=G.fs.filter(function(p){return p._cls==='bajo';}).length,nNc=G.fs.filter(function(p){return p._cls==='nc';}).length;
     par('El equipo alcanzó un cumplimiento global de '+P1(G.pbar)+' ('+G.tot.ok+' de '+G.tot.n+' obligaciones medidas; intervalo de confianza 95%: '+P1(G.ci&&G.ci[0])+' a '+P1(G.ci&&G.ci[1])+'), contra una meta mínima de '+META_G+'%. Con datos suficientes para clasificar: '+nCum+' persona(s) cumplen con significancia estadística, '+nBajo+' están bajo la meta con significancia, y '+nNc+' no son concluyentes (muestra insuficiente para afirmar que estén sobre o bajo la meta).');
-    y+=2;h2('Hallazgos principales');
+    par('En palabras simples: de cada 100 obligaciones asignadas, el equipo cumplió '+Math.round(G.pbar)+'; la meta es '+META_G+'. Ninguna conclusión sobre una persona se basa en un solo día: cada resultado individual se informa con su margen de error.',9.2,[60,60,60]);
+    // cuadro destacado: tres hallazgos accionables
+    (function(){
+      var f=[];
+      if(G.pareto.length){var t0=G.pareto[0];f.push('La actividad "'+t0.k+'" concentra el mayor volumen de incumplimientos ('+Math.round(t0.c/G.inc*100)+'% del total: '+t0.c+' de '+G.inc+').');}else f.push('No se registraron incumplimientos en el período.');
+      if(G.fallosTot){var pb=Math.round(G.fallosBajo/G.fallosTot*100);f.push('El '+pb+'% de los incumplimientos proviene de las '+G.bajoN.length+' persona(s) bajo la meta; el '+(100-pb)+'% restante se reparte en el resto del equipo.');}
+      if(G.bajoN.length){var con=G.bajoN.length-G.sinPlan.length;f.push(con===0?'A la fecha no existen planes de mejora formalizados para las '+G.bajoN.length+' persona(s) que presentan brechas.':con+' de las '+G.bajoN.length+' persona(s) bajo la meta tienen plan de mejora formalizado; '+G.sinPlan.length+' pendiente(s).');}else f.push('Ninguna persona se ubica bajo la meta en el período.');
+      var lines=f.map(function(t,i){return doc.splitTextToSize((i+1)+'. '+t,CW-24);}),hh=26+lines.reduce(function(a,l){return a+l.length*12+4;},0);
+      chk(hh+10);y+=4;
+      doc.setFillColor(255,247,224);doc.setDrawColor(217,119,6);doc.setLineWidth(1.2);doc.rect(M,y,CW,hh,'FD');
+      doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(146,64,14);tx('Tres hallazgos que explican el resultado',M+10,y+16);
+      var yy=y+31;doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(40,40,40);
+      lines.forEach(function(l){l.forEach(function(t,k){tx(t,M+12,yy);yy+=12;});yy+=4;});
+      y+=hh+10;
+    })();
+    h2('Hallazgos técnicos');
     var hl=[];
     var outN=G.dias.filter(function(d){return d.out;}).length;
     hl.push('Estabilidad del proceso: '+outN+' de '+G.dias.length+' día(s) fuera de los límites de control (3 sigma)'+(G.run>=8?'; racha de '+G.run+' días consecutivos de un mismo lado de la media (señal de cambio sostenido)':'; racha máxima de '+G.run+' días de un mismo lado de la media')+'.');
@@ -27550,12 +27567,21 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     par('Personas bajo la meta (cumplimiento puntual menor que '+META_G+'%): '+G.bajoN.length+'. De ellas, con compromiso de mejora en el período: '+(G.bajoN.length-G.sinPlan.length)+'. Sin compromiso formalizado aún: '+G.sinPlan.length+(G.sinPlan.length?' (pendientes de reunión y plan escrito).':'.'));
     if(G.cp.cre)par('Compromisos con plazo dentro del período: '+G.cp.cre+' · vigentes '+G.cp.vig+' · cerrados '+G.cp.cer+' (logrados '+G.cp.log+', parciales '+G.cp.par+', no logrados '+G.cp.nol+').');
     else par('En este período aún no se han formalizado compromisos de mejora. El procedimiento es: detección con la medición semanal, reunión con la persona, plan de mejora escrito (acuerdos, métricas y plazos) enviado por correo, seguimiento semanal y cierre con resultado.');
-    h2('9. Calendario de mediciones');
+    h2('9. Plan de acción ejecutivo');
+    par('Acciones comprometidas para el período siguiente:',9.3);
+    var AC=String(ST.acc||'').split('\n').map(function(l){return l.split('|').map(function(x){return x.trim();});}).filter(function(a){return a[0];});
+    if(AC.length){var xa=[0,330,430];
+      chk(20);doc.setFillColor(15,60,90);doc.rect(M,y-10,CW,15,'F');doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(255,255,255);tx('Acción',M+4,y);tx('Responsable',M+xa[1],y);tx('Fecha',M+xa[2],y);y+=15;
+      AC.forEach(function(a,i){var l=doc.splitTextToSize(a[0],320),hr=Math.max(1,l.length)*11+6;chk(hr+4);if(i%2===0){doc.setFillColor(243,246,250);doc.rect(M,y-10,CW,hr,'F');}
+        doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(30,30,30);l.forEach(function(t,k){tx(t,M+4,y+k*11);});tx(a[1]||'-',M+xa[1],y);tx(a[2]||'-',M+xa[2],y);y+=hr;});
+      y+=4;
+    }else par('Sin acciones definidas.',9,[120,120,120]);
+    h2('10. Calendario de mediciones');
     var hy2=hoyStr(),prox=proxLunes(hy2),mes=primerHabilMes(hy2);
     par('• Medición semanal: todos los lunes se mide la semana anterior (lunes a sábado). Próxima medición: '+fLarga(prox)+'.');
     par('• Consolidado mensual: primer día hábil de cada mes, con el mes completo anterior. Próximo consolidado: '+fLarga(mes)+'.');
     par('• Cada plan de mejora individual lleva sus propios cortes semanales y su fecha de cierre, informados a la persona por correo.');
-    h2('10. Metodología, fórmulas y límites');
+    h2('11. Metodología, fórmulas y límites');
     par('Fuente: registros de GESTHOR con fecha y hora (turnos, tareas asignadas, rondas y evaluaciones). Solo se miden tareas definidas como medibles. La misma regla se aplica a todas las personas y a todas las semanas del período; la meta y las fórmulas se fijan antes de medir.',9);
     par('Proporción de cumplimiento: p = obligaciones cumplidas / obligaciones esperadas. Intervalo de confianza 95% (Wilson): centro = (p + z2/2n) / (1 + z2/n); semiancho = z x raiz(p(1-p)/n + z2/4n2) / (1 + z2/n), con z = 1,96.',9);
     par('Gráfico p (Shewhart): línea central = p medio del período; límites = p medio ± 3 x raiz(p(1-p)/n), con n las obligaciones de cada día. Cpk = (p medio - 80%) / (3 x raiz(p(1-p)/n medio)). Regresión lineal por mínimos cuadrados sobre el cumplimiento diario; R2 mide la firmeza de la tendencia. Pareto: incumplimientos ordenados por causa con porcentaje acumulado.',9);
@@ -27569,9 +27595,11 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     doc.setFont('helvetica','normal');doc.setFontSize(9);tx('Director Técnico y Enfermero Jefe · Centro de Salud USS - Valdivia',cx,y,{align:'center'});
     if(!(firmaJefe&&firmaJefe.img)){y+=12;doc.setFontSize(8);doc.setTextColor(150,60,60);tx('(Firma digital aún no guardada: crea "Mi firma" en la app)',cx,y,{align:'center'});}
     var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(130,130,130);tx('Página '+i+' de '+n,PW-M,PH-24,{align:'right'});tx('GESTHOR · Informe técnico a Gerencia',M,PH-24);}
-    doc.save('Informe_Gerencia_'+R.ini+'_a_'+R.fin+'.pdf');
-  };
-  window.infCod=function(v){ST.cod=!!v;};
+    doc.save((anon?'Informe_Gerencia_':'Informe_Supervision_')+R.ini+'_a_'+R.fin+'.pdf');
+  }
+  window.infPdfGerencia=function(){gerPdf(true);};
+  window.infPdfSup=function(){gerPdf(false);};
+  window.infAcc=function(v){ST.acc=String(v||'');try{window.localStorage.setItem('gesthor_inf_acc',ST.acc);}catch(e){}};
 
   window.infExcel=function(){
     if(!R)return;
