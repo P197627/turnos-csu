@@ -14085,7 +14085,7 @@ var ADM_GRUPOS=[
  {id:'programas',ic:'🌱',n:'Programas',d:'Liderazgo, plan de estudio, biblioteca',m:['Preguntas por semana y grupo','Metas e informes','Asignaciones en uso','Protocolos y preguntas','Programa de liderazgo','Plan de estudio','Biblioteca de conocimiento']},
  {id:'mant',ic:'⚙',n:'Mantenimiento',d:'Limpiar y migrar datos (avanzado, con cuidado)',m:['Migrar datos antiguos','Limpiar semanas duplicadas','Limpiar semana']}
 ];
-var ADM_KW={'Personal de este establecimiento':'directorio correo telefono fono contacto importar planilla','Cumplimiento de lectura':'ficha preguntas banco evaluacion obligatoria','Tablero de cumplimiento':'correo whatsapp aviso incumplimiento semaforo','Informe de cumplimiento':'rendimiento semanal pdf excel persona periodo detalle horario','Registro de accesos':'conexiones ingresos','Programa de liderazgo':'lecturas modo prueba enfermeros diagnostico','Informe de gestión':'dashboard gerencia pdf','Aviso general':'anuncio comunicado novedades','Gestión de semanas':'crear semana publicar','Ausencias (licencia':'vacaciones permiso licencia','Premio de la semana':'ganador jornada libre'};
+var ADM_KW={'Personal de este establecimiento':'directorio correo telefono fono contacto importar planilla','Cumplimiento de lectura':'ficha fichas preguntas banco evaluacion obligatoria','Tablero de cumplimiento':'correo whatsapp aviso incumplimiento semaforo','Informe de cumplimiento':'rendimiento semanal pdf excel persona periodo detalle horario','Registro de accesos':'conexiones ingresos','Programa de liderazgo':'lecturas modo prueba enfermeros diagnostico','Informe de gestión':'dashboard gerencia pdf','Aviso general':'anuncio comunicado novedades','Gestión de semanas':'crear semana publicar','Ausencias (licencia':'vacaciones permiso licencia','Premio de la semana':'ganador jornada libre','Protocolos y preguntas':'ficha fichas preguntas respuesta correcta justificacion retroalimentacion banco editar protocolo','Biblioteca de conocimiento':'ficha fichas documento obligatoria sin justificacion subir','Preguntas por semana y grupo':'ficha fichas preguntas activar apagar semana grupo','Vista de asignaciones':'asignar mover tarea jornada colaborador verificar'};
 function admNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
 function admTitulo(sec){var t=sec.querySelector('.asec-title');return t?t.textContent.replace(/☆|★/g,'').trim():'';}
 function admFavs(){try{return JSON.parse(localStorage.getItem('admFav')||'[]');}catch(e){return [];}}
@@ -14097,7 +14097,7 @@ function admOrganizar(){
   hub.innerHTML='<div class="admSrch"><span>🔍</span><input id="admQ" type="search" placeholder="Buscar una función… (ej: ausencias, correo, tablero)" oninput="admBuscar(this.value)" autocomplete="off"></div>'+
     '<div id="admAten"></div><div id="admFavBox"></div>'+
     '<p class="admLbl">Acciones rápidas</p><div class="admQuick">'+
-    [['📅','Turnos de hoy',"goTab('panorama');window.scrollTo(0,0)"],['📢','Aviso general',"admIr('Aviso general')"],['📊','Cumplimiento',"abrirTableroCumpl(false)"],['🗓','Ausencias',"admIr('Ausencias (licencia')"],['📒','Directorio',"admDirectorio()"],['🌱','Liderazgo',"abrirLiderazgoAdmin()"]].map(function(q){return '<button onclick="'+q[2]+'"><b>'+q[0]+'</b>'+q[1]+'</button>';}).join('')+'</div>'+
+    [['📅','Turnos de hoy',"goTab('panorama');window.scrollTo(0,0)"],['📢','Aviso general',"admIr('Aviso general')"],['📊','Cumplimiento',"abrirTableroCumpl(false)"],['🗓','Ausencias',"admIr('Ausencias (licencia')"],['📒','Directorio',"admDirectorio()"],['🌱','Liderazgo',"abrirLiderazgoAdmin()"],['🧩','Fichas y preguntas',"abrirProtocolosPreguntas()"],['👥','Asignaciones',"avAbrir()"],['🤝','Compromisos',"compPanel('clinico')"]].map(function(q){return '<button onclick="'+q[2]+'"><b>'+q[0]+'</b>'+q[1]+'</button>';}).join('')+'</div>'+
     '<p class="admLbl">Todo, ordenado</p><div id="admGrupos"></div><div id="admVacio" style="display:none;text-align:center;color:rgba(255,255,255,.5);font-size:13px;padding:18px">Sin resultados</div>';
   P.insertBefore(hub,P.firstChild);
   var cont=hub.querySelector('#admGrupos');
@@ -25821,7 +25821,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.29 · 29-nov 21:15';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.30 · 29-nov 23:05';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
@@ -27445,8 +27445,8 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
       +'<label style="'+lb+'">Plazo</label><div id="cfP"></div>'
       +'<div style="display:flex;gap:8px;margin-top:6px"><div style="flex:1"><label style="'+lb+'">Medición desde</label><input id="cfI" type="date" value="'+ini+'" style="'+inp+'"></div><div style="flex:1"><label style="'+lb+'">Plazo hasta</label><input id="cfF" type="date" value="'+suma(ini,13)+'" style="'+inp+'"></div></div>'
       +'<label style="'+lb+'">Meta (la app la mide sola)</label>'
-      +(eq==='admin'?'<div style="display:flex;gap:8px;align-items:center"><span>Cumplimiento ≥</span><input id="cfMP" type="number" min="50" max="100" value="90" style="'+inp+';width:80px"><span>%</span></div>'
-        :'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>Tareas ≥</span><input id="cfMT" type="number" min="50" max="100" value="90" style="'+inp+';width:70px"><span>%</span><span>Evaluación ≥</span><input id="cfME" type="number" min="50" max="100" value="100" style="'+inp+';width:70px"><span>%</span></div>')
+      +(eq==='admin'?'<div style="display:flex;gap:8px;align-items:center"><span>Cumplimiento ≥</span><input id="cfMP" type="number" min="50" max="100" value="'+(o.metaPct||90)+'" style="'+inp+';width:80px"><span>%</span></div>'
+        :'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>Tareas ≥</span><input id="cfMT" type="number" min="50" max="100" value="'+(o.metaTareas||90)+'" style="'+inp+';width:70px"><span>%</span><span>Evaluación ≥</span><input id="cfME" type="number" min="50" max="100" value="'+(o.metaEval||100)+'" style="'+inp+';width:70px"><span>%</span></div>')
       +'<div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:10px">Al vencer: <b>logrado</b> cierra con felicitación · <b>parcial</b> (≥ 80%) se renueva · <b>no logrado</b> bloquea el premio 4 semanas, quita prioridad y rotaciones, y deja con supervisión directa.</div>'
       +'<div style="display:flex;gap:8px;margin-top:14px"><button id="cfOk" style="flex:1;background:#7c3aed;color:#fff;border:none;border-radius:10px;padding:11px;font-weight:800;font-family:inherit;cursor:pointer">Enviar a la persona</button><button id="cfNo" style="background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:10px;padding:11px 16px;font-family:inherit;cursor:pointer">Cancelar</button></div></div>';
     document.body.appendChild(f);
@@ -27484,7 +27484,7 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
   window.compPanel=function(eq){
     PS.equipo=eq||PS.equipo;var o=document.getElementById('cmpOv');if(o)o.remove();
     o=document.createElement('div');o.id='cmpOv';o.style.cssText='position:fixed;inset:0;background:#0b1426;z-index:9500;overflow-y:auto;padding:14px;color:#fff;font-size:13px';
-    document.body.appendChild(o);pintarPanel();
+    document.body.appendChild(o);PS.tab='sug';pintarPanel();sugCalcular(PS.equipo);
     autoCerrar(PS.equipo);
   };
   function chipT(on,t,js){return '<span onclick="'+js+'" style="display:inline-block;padding:7px 12px;border-radius:99px;margin:0 5px 6px 0;font-size:12.5px;cursor:pointer;'+(on?'background:#7c3aed;font-weight:700':'background:rgba(255,255,255,.09)')+'">'+t+'</span>';}
@@ -27522,8 +27522,9 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     var nombres={};L.forEach(function(c){nombres[c.nombre]=1;});
     var san=Object.keys(nombres).map(function(n){return {n:n,s:window.compSancion(n)};}).filter(function(x){return x.s;});
     if(san.length)h+='<div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);border-radius:12px;padding:10px 12px;margin-bottom:10px"><div style="font-size:12px;font-weight:800;color:#fca5a5;margin-bottom:4px">🔒 Consecuencias vigentes</div>'+san.map(function(x){return '<div style="font-size:12px;padding:3px 0"><b>'+ESC(x.n)+'</b> · hasta el '+fl(x.s.hasta)+' · sin premio · sin prioridad · sin rotaciones · supervisión directa</div>';}).join('')+'</div>';
-    h+=chipT(PS.tab==='vig','Vigentes',"compTab('vig')")+chipT(PS.tab==='cer','Cerrados',"compTab('cer')")+chipT(PS.tab==='hist','Historial anual',"compTab('hist')");
-    if(PS.tab==='vig'){var a=L.filter(function(c){return c.estado!=='cerrado';});h+=a.length?a.map(tarjeta).join(''):'<div style="color:rgba(255,255,255,.5);padding:10px 0">No hay compromisos vigentes.</div>';}
+    h+=chipT(PS.tab==='sug','Sugeridos'+((SUG[PS.equipo]&&!SUG[PS.equipo].cargando&&sugVisibles(PS.equipo).length)?' ('+sugVisibles(PS.equipo).length+')':''),"compTab('sug')")+chipT(PS.tab==='vig','Vigentes',"compTab('vig')")+chipT(PS.tab==='cer','Cerrados',"compTab('cer')")+chipT(PS.tab==='hist','Historial anual',"compTab('hist')");
+    if(PS.tab==='sug'){h+=sugHtml();}
+    else if(PS.tab==='vig'){var a=L.filter(function(c){return c.estado!=='cerrado';});h+=a.length?a.map(tarjeta).join(''):'<div style="color:rgba(255,255,255,.5);padding:10px 0">No hay compromisos vigentes.</div>';}
     else if(PS.tab==='cer'){var b=L.filter(function(c){return c.estado==='cerrado';});h+=b.length?b.map(tarjeta).join(''):'<div style="color:rgba(255,255,255,.5);padding:10px 0">Aún no hay compromisos cerrados.</div>';}
     else{
       var anios={};L.forEach(function(c){anios[(c.ini||'').slice(0,4)]=1;});var ys=Object.keys(anios).filter(Boolean).sort().reverse();if(!PS.anio||!anios[PS.anio])PS.anio=ys[0]||String(new Date().getFullYear());
@@ -27535,6 +27536,116 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     }
     o.innerHTML=h+'</div>';
   }
+  // ══════ Sugeridos: compromisos propuestos solos a partir de los incumplimientos ══════
+  var SUG={},UMBRAL=80,SUG_PLAZO=14;
+  function rs(f){return rangoSemanaDe(f);}
+  function diasLS(fs){return fs.filter(function(f){var g=new Date(f+'T12:00:00').getDay();return g>=1&&g<=6;});}
+  function ventana(){
+    var ayer=suma(hoyStr(),-1);
+    if(new Date(ayer+'T12:00:00').getDay()===0)ayer=suma(ayer,-1);
+    var r=rs(ayer),fs=diasLS(window._infRango(r.ini,ayer<r.fin?ayer:r.fin));
+    if(fs.length<3){var pv=rs(suma(r.ini,-1));fs=diasLS(window._infRango(pv.ini,pv.fin));}
+    return {ini:fs[0],fin:fs[fs.length-1],fs:fs};
+  }
+  function sugClinico(v){
+    return window._infCalc(v.fs,{quien:'todo',ev:true,ta:true}).then(function(R){
+      return R.filas.filter(function(p){return p.pct!=null&&p.esp>=3&&p.pct<UMBRAL;}).map(function(p){
+        var g={};p.ta.items.forEach(function(x){if(x.aus)return;var e=g[x.tarea]||(g[x.tarea]={tot:0,pen:0});e.tot++;if(!x.ok)e.pen++;});
+        var ks=Object.keys(g).filter(function(k){return g[k].pen>0;}).sort(function(a,b){return g[b].pen-g[a].pen;});
+        var pend=ks.map(function(k){return k+' — '+g[k].pen+' de '+g[k].tot+' día(s) sin registrar';});
+        var evP=p.ev.dias.filter(function(d){return !d.ok;}).length;
+        if(evP)pend.push('Evaluación diaria — '+evP+' de '+p.ev.esp+' día(s) sin responder');
+        var t='';
+        if(ks.length)t+='Registrar el mismo día y dentro del horario: '+ks.slice(0,3).join('; ')+'.';
+        if(evP)t+=(t?' ':'')+'Responder la evaluación diaria todos los días hábiles.';
+        return {nombre:p.nombre,key:'',equipo:'clinico',pct:p.pct,pend:pend,texto:t||'Mejorar el cumplimiento de las tareas asignadas.'};
+      });
+    });
+  }
+  function sugAdmin(v){
+    var cur=rs(hoyStr()).ini,out=[];
+    Object.keys(secretarias||{}).forEach(function(k){
+      var n=(typeof _nomAdmin==='function')?_nomAdmin(k):null;if(!n)return;
+      var vals=[],pend={},evp=0,tj=0;
+      try{
+        v.fs.forEach(function(f){
+          window._sinFeriadoAdm=(rs(f).ini!==cur);
+          var pv=cumplDiaAdminPersona(k,f);if(pv===null||pv===undefined)return;vals.push(pv);
+          try{designacionesDelDia(k,f).filter(function(x){return !x.pendiente&&!x.hecho;}).forEach(function(x){pend[x.nombre]=(pend[x.nombre]||0)+1;});}catch(e){}
+          try{var ck=capKeyAdminNombre(n),meses=(rankingAdmin&&rankingAdmin.capacitacion&&rankingAdmin.capacitacion[ck])||{},ok=false;
+            Object.keys(meses).forEach(function(m){Object.keys(meses[m]||{}).forEach(function(ts){var e=meses[m][ts];if(e&&e.fecha===f)ok=true;});});if(!ok)evp++;}catch(e){}
+          try{Object.values((tareasAdmin&&tareasAdmin[k]&&tareasAdmin[k][f])||{}).forEach(function(t){if(t&&!t.hecha)tj++;});}catch(e){}
+        });
+      }finally{window._sinFeriadoAdm=false;}
+      if(vals.length<3)return;
+      var pct=Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length);
+      if(pct>=UMBRAL)return;
+      var lista=Object.keys(pend).map(function(x){return x+' — '+pend[x]+' día(s) sin registrar';});
+      if(evp)lista.push('Evaluación diaria — '+evp+' de '+vals.length+' día(s) sin responder');
+      if(tj)lista.push('Tareas de la jefa — '+tj+' sin marcar como hechas');
+      var t='';
+      var ks=Object.keys(pend);
+      if(ks.length)t+='Registrar el mismo día: '+ks.slice(0,3).join('; ')+'.';
+      if(evp)t+=(t?' ':'')+'Responder la evaluación diaria todos los días hábiles.';
+      if(tj)t+=(t?' ':'')+'Dejar al día las tareas pedidas por la jefatura.';
+      out.push({nombre:n,key:k,equipo:'admin',pct:pct,pend:lista,texto:t||'Mejorar el cumplimiento de las tareas asignadas.'});
+    });
+    return out.sort(function(a,b){return a.pct-b.pct;});
+  }
+  function sugCalcular(eq){
+    var Z=SUG[eq]=SUG[eq]||{localDesc:{}};Z.cargando=true;Z.lista=[];Z.err=false;
+    try{Z.v=ventana();}catch(e){Z.cargando=false;Z.err=true;pintarPanel();return;}
+    var pD=sedeRef('compDescartes').once('value').then(function(s){return s.val()||{};}).catch(function(){return {};});
+    var pL;try{pL=eq==='admin'?Promise.resolve(sugAdmin(Z.v)):sugClinico(Z.v);}catch(e){pL=Promise.reject(e);}
+    return Promise.all([pL,pD]).then(function(r){Z.lista=r[0].sort?r[0].sort(function(a,b){return a.pct-b.pct;}):r[0];Z.desc=r[1];})
+      .catch(function(){Z.err=true;}).then(function(){Z.cargando=false;pintarPanel();});
+  }
+  function dKey(eq,v,n){return eq+'_'+v.ini+'_'+String(n).replace(/[^A-Za-z0-9]/g,'_');}
+  function sugVisibles(eq){
+    var Z=SUG[eq];if(!Z||Z.cargando||!Z.lista)return [];
+    var vig={};Object.keys(C()).forEach(function(id){var c=C()[id];if(c&&c.equipo===eq&&c.estado!=='cerrado')vig[c.nombre]=1;});
+    return Z.lista.filter(function(s){return !vig[s.nombre]&&!((Z.desc||{})[dKey(eq,Z.v,s.nombre)]||Z.localDesc[dKey(eq,Z.v,s.nombre)]);});
+  }
+  function sugHtml(){
+    var eq=PS.equipo,Z=SUG[eq];
+    if(!Z||Z.cargando)return '<div style="color:rgba(255,255,255,.55);padding:10px 0">Calculando cumplimiento de la última semana…</div>';
+    if(Z.err)return '<div style="color:#fca5a5;padding:10px 0">No pude calcular las sugerencias ahora. Revisa tu conexión y vuelve a abrir.</div>';
+    var L=sugVisibles(eq);
+    var h='<div style="font-size:11.5px;color:rgba(255,255,255,.55);margin:2px 0 10px">Semana evaluada: <b>'+fl(Z.v.ini)+' al '+fl(Z.v.fin)+'</b> · se sugiere cuando el cumplimiento queda bajo <b>'+UMBRAL+'%</b> y la persona no tiene un compromiso vigente.</div>';
+    if(!L.length)return h+'<div style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:12px;padding:12px;color:#6ee7b7">✓ Nadie queda bajo '+UMBRAL+'% esa semana. No hay compromisos que sugerir.</div>';
+    Z.vis=L;
+    return h+L.map(function(s,i){
+      return '<div style="background:rgba(255,255,255,.05);border-left:4px solid #f59e0b;border-radius:12px;padding:11px 12px;margin-bottom:9px">'
+        +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+ESC(s.nombre)+'</b>'+pill('CUMPLIMIENTO '+s.pct+'%','#f59e0b','#2b1a00')+'</div>'
+        +'<div style="font-size:11.5px;color:rgba(255,255,255,.55);margin:6px 0 4px">Pendientes que originan el compromiso:</div>'
+        +'<div style="font-size:12px;line-height:1.55;background:rgba(239,68,68,.12);border-radius:8px;padding:7px 10px;color:#fecaca">'+(s.pend.length?s.pend.map(function(x){return '• '+ESC(x);}).join('<br>'):'• Cumplimiento general bajo la meta')+'</div>'
+        +'<div style="font-size:11.5px;color:rgba(255,255,255,.55);margin-top:7px">Plazo '+(SUG_PLAZO/7)+' semanas · '+(s.equipo==='admin'?'meta cumplimiento ≥ 80%':'meta tareas ≥ 80% · evaluación ≥ 70%')+'</div>'
+        +'<div style="display:flex;gap:7px;margin-top:9px"><button onclick="compSugEnviar('+i+')" style="flex:1;background:#7c3aed;color:#fff;border:none;border-radius:9px;padding:9px;font-weight:800;font-family:inherit;cursor:pointer">Enviar a '+ESC(s.nombre.split(' ')[0])+'</button><button onclick="compSugEditar('+i+')" style="background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:9px;padding:9px 13px;font-weight:700;font-family:inherit;cursor:pointer">Editar</button><button onclick="compSugDescartar('+i+')" style="background:none;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:9px 12px;font-family:inherit;cursor:pointer">Descartar</button></div></div>';
+    }).join('');
+  }
+  function sugObj(s){
+    var ini=suma(hoyStr(),1),ob={nombre:s.nombre,key:s.key||'',equipo:s.equipo,texto:s.texto,apoyo:'',ini:ini,fin:suma(ini,SUG_PLAZO-1),estado:'enviado',creadoPor:creador(s.equipo),creado:Date.now(),sugerido:true};
+    if(s.equipo==='admin')ob.metaPct=80;else{ob.metaTareas=80;ob.metaEval=70;}
+    return ob;
+  }
+  window.compSugEnviar=function(i){
+    var Z=SUG[PS.equipo],s=Z&&Z.vis&&Z.vis[i];if(!s)return;
+    if(Object.keys(C()).some(function(id){var c=C()[id];return c&&c.nombre===s.nombre&&c.equipo===s.equipo&&c.estado!=='cerrado';})){alert(s.nombre+' ya tiene un compromiso vigente.');return;}
+    if(!confirm('¿Enviar el compromiso de mejora a '+s.nombre+'?\n\nPlazo '+(SUG_PLAZO/7)+' semanas desde mañana. Lo verá en su pantalla de inicio para aceptarlo o comentarlo.'))return;
+    var ob=sugObj(s),r=sedeRef('compromisos').push();
+    r.set(ob).then(function(){window.compromisos=window.compromisos||{};window.compromisos[r.key]=ob;pintarPanel();}).catch(function(){alert('No se pudo guardar. Revisa tu conexión.');});
+  };
+  window.compSugEditar=function(i){
+    var Z=SUG[PS.equipo],s=Z&&Z.vis&&Z.vis[i];if(!s)return;
+    compNuevo({equipo:s.equipo,nombre:s.nombre,texto:s.texto,metaTareas:80,metaEval:70,metaPct:80});
+  };
+  window.compSugDescartar=function(i){
+    var Z=SUG[PS.equipo],s=Z&&Z.vis&&Z.vis[i];if(!s)return;
+    if(!confirm('¿Descartar la sugerencia para '+s.nombre+' esta semana?'))return;
+    var k=dKey(PS.equipo,Z.v,s.nombre);Z.localDesc[k]=true;
+    sedeRef('compDescartes/'+k).set(Date.now()).catch(function(){});
+    pintarPanel();
+  };
   window.PS_EQ=function(){return PS.equipo;};
   window.compCierreManual=function(id,r){
     var c=C()[id];if(!c)return;
