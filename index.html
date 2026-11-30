@@ -25821,7 +25821,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.34 · 30-nov 11:00';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.35 · 30-nov 11:20';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
@@ -27035,7 +27035,7 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
 })();
 /* ===== INF v1: Informe de cumplimiento por período (general + por persona, con detalle de tareas y horario) ===== */
 (function(){
-  var ST={modo:'sem',sel:{},excl:{},desde:'',hasta:'',mes:'',quien:'todos',persona:'',ev:true,ta:true,det:'todo',acc:'Reunión de desempeño con personas bajo la meta | Enfermero Jefe | 07-12-2026\nFormalización de planes de mejora | Jefaturas | 11-12-2026\nRevisión de tareas relacionadas con clínica privada | Dirección Técnica | 15-12-2026\nSeguimiento semanal | Supervisión | Permanente'};
+  var ST={modo:'sem',sel:{},excl:{},desde:'',hasta:'',mes:'',quien:'todos',persona:'',ev:true,ta:true,det:'todo',acc:'Reunión de desempeño con personas bajo la meta | Enfermero Jefe | 07-12-2026\nFormalización de planes de mejora | Enfermero Jefe | 11-12-2026\nRevisión de tareas relacionadas con clínica privada | Enfermero Jefe | 15-12-2026\nSeguimiento semanal | Enfermero Jefe | Permanente'};
   try{var _a=window.localStorage.getItem('gesthor_inf_acc');if(_a!=null)ST.acc=_a;}catch(e){}
   var R=null; // último resultado calculado
   var DIAS_C=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
@@ -27265,7 +27265,7 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
         +(R.ev?'<span style="font-size:11.5px;color:rgba(255,255,255,.6)">Eval '+p.ev.resp+'/'+p.ev.esp+'</span>':'')+(R.ta?'<span style="font-size:11.5px;color:rgba(255,255,255,.6)">Tareas '+p.ta.cumpl+'/'+p.ta.asig+'</span>':'')
         +'<span style="min-width:44px;text-align:right;font-weight:900;color:'+col(p.pct)+'">'+(p.pct==null?'—':p.pct+'%')+'</span></summary>'+detalleHtml(p,i)+'</details>';
     });
-    h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn-add" onclick="infPdf()" style="background:#0891b2">📄 Descargar PDF</button><button class="btn-add" onclick="infPdfGerencia()" style="background:#7c3aed">🏛 Informe a Gerencia (anónimo)</button><button class="btn-add" onclick="infPdfSup()" style="background:#475569">🔎 Informe de supervisión (con nombres)</button><button class="btn-add" onclick="infExcel()" style="background:#16a34a">📊 Descargar Excel</button></div><div style="margin-top:12px;font-size:12px;color:#cbd5e1">Acciones comprometidas para el informe a Gerencia (una por línea: Acción | Responsable | Fecha)</div><textarea oninput="infAcc(this.value)" rows="5" style="width:100%;box-sizing:border-box;margin-top:5px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px;font-family:inherit;font-size:12px">'+E(ST.acc)+'</textarea>';
+    h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn-add" onclick="infPdf()" style="background:#0891b2">📄 Descargar PDF</button><button class="btn-add" onclick="infPdfGerencia()" style="background:#7c3aed">🏛 Informe a Gerencia (PDF)</button><button class="btn-add" onclick="infExcel()" style="background:#16a34a">📊 Descargar Excel</button></div><div style="margin-top:12px;font-size:12px;color:#cbd5e1">Acciones comprometidas para el informe a Gerencia (una por línea: Acción | Responsable | Fecha). Si ya habías editado el cuadro, revisa que no figuren otras jefaturas.</div><textarea oninput="infAcc(this.value)" rows="5" style="width:100%;box-sizing:border-box;margin-top:5px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px;font-family:inherit;font-size:12px">'+E(ST.acc)+'</textarea>';
     h+='<div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:8px">Las ausencias aprobadas y los feriados no cuentan en contra. Una semana sin preguntas para el grupo no suma días de evaluación esperados.</div>';
     box.innerHTML=h;
   }
@@ -27433,8 +27433,8 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     function dash(a,b){try{doc.setLineDashPattern(a,b);}catch(e){}}
     // ── Página 1: portada y resumen ──
     doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(15,60,90);tx('Centro de Salud USS - Valdivia',M,y);y+=18;
-    doc.setFontSize(13);tx('Informe técnico de desempeño del equipo clínico',M,y);y+=15;
-    doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(124,58,237);tx(anon?'Versión para Gerencia · personas identificadas con códigos':'Versión de supervisión · uso interno de la Dirección Técnica (con nombres)',M,y);y+=13;
+    doc.setFontSize(13);tx('Informe técnico de desempeño del equipo clínico',M,y);y+=16;
+    
     doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(60,60,60);
     tx('Período: '+fLarga(R.ini)+' al '+fLarga(R.fin)+' · '+R.fechas.length+' día(s) contado(s) · '+R.nSem+' semana(s) · Corte de datos: '+fLarga(hoyStr()),M,y);y+=8;
     doc.setDrawColor(15,60,90);doc.setLineWidth(1);doc.line(M,y,PW-M,y);y+=16;
@@ -27595,10 +27595,9 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     doc.setFont('helvetica','normal');doc.setFontSize(9);tx('Director Técnico y Enfermero Jefe · Centro de Salud USS - Valdivia',cx,y,{align:'center'});
     if(!(firmaJefe&&firmaJefe.img)){y+=12;doc.setFontSize(8);doc.setTextColor(150,60,60);tx('(Firma digital aún no guardada: crea "Mi firma" en la app)',cx,y,{align:'center'});}
     var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(130,130,130);tx('Página '+i+' de '+n,PW-M,PH-24,{align:'right'});tx('GESTHOR · Informe técnico a Gerencia',M,PH-24);}
-    doc.save((anon?'Informe_Gerencia_':'Informe_Supervision_')+R.ini+'_a_'+R.fin+'.pdf');
+    doc.save('Informe_Gerencia_'+R.ini+'_a_'+R.fin+'.pdf');
   }
-  window.infPdfGerencia=function(){gerPdf(true);};
-  window.infPdfSup=function(){gerPdf(false);};
+  window.infPdfGerencia=function(){gerPdf(false);};
   window.infAcc=function(v){ST.acc=String(v||'');try{window.localStorage.setItem('gesthor_inf_acc',ST.acc);}catch(e){}};
 
   window.infExcel=function(){
