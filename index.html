@@ -2292,7 +2292,7 @@ function cfgTipo(k){
 // Catálogo de roles técnicos: cada uno abre una funcionalidad de registro en Mis Turnos.
 // tipo = valor de la tarea; fn = función que abre el registro. Ampliable por el admin vía rolesTecnicos.
 var ROLES_TECNICOS_BASE={
-  autoclave:{emoji:'🔥',label:'Autoclave',desc:'Registro por ciclo: presión, temperatura, N° carga, tests',fn:'abrirRegAutoclave'},
+  autoclave:{emoji:'🔥',label:'Autoclave',desc:'Cierre de jornada: total de cargas por autoclave',fn:'abrirCierreAutoclave'},
   temp_ester:{emoji:'🌡️',label:'Temp. Esterilización',desc:'Temperatura zona almacenamiento (diario)',fn:'abrirRegTemp'},
   temp_pabellon:{emoji:'🔵',label:'Temp. Pabellón',desc:'Temperatura pabellones (diario AM)',fn:'abrirRegTemp'},
   temp_box:{emoji:'🚪',label:'Temp. Box',desc:'Temperatura de boxes (diario AM)',fn:'abrirRegTemp'},
@@ -6827,6 +6827,7 @@ function renderMisTurnos(nombre){
         if(ROLES_TECNICOS_BASE[t.tipo]){
           var r=ROLES_TECNICOS_BASE[t.tipo];
           var dEt=(t.dia&&t.dia!==diaHoyRol&&({botiquin_pab:1,control_bio:1,bolso_azul:1}[t.tipo]))?' <span style="font-size:10px;color:#94a3b8">· asignado '+t.dia+'</span>':'';
+          if(t.tipo==='autoclave')return '<button onclick="abrirCierreAutoclave()" style="'+rowStyle+'"><span style="flex:1">🔥 Autoclave · cierre de jornada (total de cargas) '+jornadaLabel(t.jornada)+'</span>'+estBadge+'</button>';
           return '<button onclick="'+r.fn+'(\''+t.tipo+'\')" style="'+rowStyle+'"><span style="flex:1">'+r.emoji+' '+r.label+' '+jornadaLabel(t.jornada)+dEt+'</span>'+estBadge+'</button>'+(t.tipo==='autoclave'?'<button onclick="abrirCierreAutoclave()" style="'+rowStyle+';background:rgba(13,148,136,.15)"><span style="flex:1">🔒 Cierre de jornada · total de cargas</span><span style="font-size:10px;color:#0f766e">Al terminar tu turno</span></button>':'');
         } else {
           var rc=rolesTecnicos[t.tipo];
@@ -25821,7 +25822,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.35 · 30-nov 11:20';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.36 · 30-nov 15:25';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
