@@ -25822,7 +25822,7 @@ var _lmCerrar7=window.lmCerrar;window.lmCerrar=function(){lmBorGuardar();_lmCerr
 var _lmRender7=lmRender;
 lmRender=function(){
   _lmRender7();
-  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.38 · 03-dic 09:30';_t.parentNode.firstChild.appendChild(_v);}
+  var _t=document.querySelector('#lmOv .lmh');if(_t)_t.textContent='🧼 Higiene de manos · GCL 3.2';if(_t&&!document.getElementById('lmVer')){var _v=document.createElement('div');_v.id='lmVer';_v.style.cssText='font-size:10px;color:#64748b;margin-top:2px';_v.textContent='versión del módulo: v10.39 · 03-dic 09:50';_t.parentNode.firstChild.appendChild(_v);}
   var d=LM.ui._fill;if(d&&LM.ui.vista==='reg'){LM.ui._fill=null;
     var set=function(i,v){var e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};
     set('lmSv',d.servicio);set('lmCgo',d.cargo);set('lmRun',d.run);set('lmNom',d.evaluado);set('lmFec',d.fecha);set('lmNaJ',d.naJust);set('lmObs',d.obs);}
@@ -27560,9 +27560,9 @@ window.__tg={gen:genSemana,TG:TG,EQUIPO:EQUIPO,resolver:resolverNombres,cfg0:CFG
     [['K1 Tareas medibles asignadas',P(T.pt)+' ('+T.tc+'/'+T.ta+')',T.pt],['K2 Evaluación diaria',P(T.pe)+' ('+T.er+'/'+T.ee+')',T.pe],['K3 Rondas programadas',P(pct(G.RT.c,G.RT.a))+' ('+G.RT.c+'/'+G.RT.a+')',pct(G.RT.c,G.RT.a)],['Índice global (K1 + K2)',P(T.pg),T.pg]].forEach(function(r,i){fila([r[0],r[1],META_G+'%',estV(r[2])],xs,false,i);});
     y+=4;par('K1: tareas medibles cumplidas / asignadas. K2: evaluaciones diarias respondidas / esperadas (lun-vie, con turno). K3: rondas cumplidas en su ventana horaria / programadas (subconjunto de K1). Índice global: (K1 + K2 cumplidos) / (K1 + K2 esperados).',8.3,[90,90,90]);
     h2('3. Resultado por persona'+(cod?' (identificadas con código)':''));
-    var xs3=[0,230,295,350,PW-2*M-4];
-    fila(['Persona','Tareas','Evaluación','Rondas','Global · IC 95% · clasificación'],xs3,true,0);
-    G.fs.forEach(function(p,i){var ro=p._ro;fila([nom(p,i),R.ta?p.ta.cumpl+'/'+p.ta.asig:'-',R.ev?p.ev.resp+'/'+p.ev.esp:'-',ro.a?ro.c+'/'+ro.a:'-',P(p.pct)+' ['+P(p._w&&p._w[0])+'-'+P(p._w&&p._w[1])+'] '+est(p)],xs3,false,i);});
+    var xs3=[0,185,245,295,340,405,PW-2*M-4];
+    fila(['Persona','Tareas','Evaluación','Rondas','Global','IC 95%','Estado'],xs3,true,0);
+    G.fs.forEach(function(p,i){var ro=p._ro;fila([nom(p,i),R.ta?p.ta.cumpl+'/'+p.ta.asig:'-',R.ev?p.ev.resp+'/'+p.ev.esp:'-',ro.a?ro.c+'/'+ro.a:'-',P(p.pct),'['+P(p._w&&p._w[0])+'-'+P(p._w&&p._w[1])+']',est(p)],xs3,false,i);});
     y+=4;par('Las tareas en jornada de ausencia aprobada, las licencias y los feriados no cuentan en contra ('+G.aus+' tarea(s) excluida(s)). Estado: "Cumple" si el resultado es 80% o más; "Bajo la meta" si es menor. "(pocos datos)" indica que el intervalo de confianza 95% incluye el 80%, por lo que el resultado es preliminar: con más mediciones podría cambiar.',8.3,[90,90,90]);
     // ── Página 2: control estadístico ──
     doc.addPage();y=M;
